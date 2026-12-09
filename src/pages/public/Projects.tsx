@@ -162,17 +162,16 @@ export default function Projects() {
             </div>
           </div>
 
-          {/* Active Project Display */}
+          {/* Project panels: all rendered, inactive ones hidden, so crawlers
+              see every product link (lecolt.com, lebocheur.com) in the HTML */}
           {projects.map((project) => {
-            if (activeProject !== project.id) return null;
-
             const Icon = project.icon;
             const features = t(`${project.id}.features.list`, { returnObjects: true }) as string[];
             const techStack = t(`${project.id}.tech.stack`, { returnObjects: true }) as string[];
             const highlights = t(`${project.id}.highlights`, { returnObjects: true }) as string[];
 
             return (
-              <div key={project.id} className="max-w-7xl mx-auto">
+              <div key={project.id} className="max-w-7xl mx-auto" hidden={activeProject !== project.id}>
                 <div className="grid lg:grid-cols-2 gap-16 items-center">
                   {/* Content Side */}
                   <div className="space-y-8">
