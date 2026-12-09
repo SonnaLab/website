@@ -30,6 +30,18 @@ interface FooterSection {
   links: FooterLink[];
 }
 
+// Other products of the SonnaLab group, linked from every site's footer.
+interface EcosystemLink {
+  name: string;
+  description: string;
+  href: string;
+}
+
+interface FooterEcosystem {
+  title: string;
+  links: EcosystemLink[];
+}
+
 export function Footer() {
   const { t, i18n } = useTranslation('footer');
   const currentYear = BUILD_YEAR;
@@ -56,6 +68,8 @@ export function Footer() {
     services: FooterSection;
     legal: FooterSection;
   };
+
+  const ecosystem = t('ecosystem', { returnObjects: true }) as FooterEcosystem;
 
   const social = t('social', { returnObjects: true }) as {
     title: string;
@@ -220,8 +234,17 @@ export function Footer() {
             </div>
           </motion.div>
 
-          {/* About Links */}
-          <FooterLinksSection section={sections.about} delay={0.1} />
+          {/* About Links & SonnaLab ecosystem */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="space-y-8"
+          >
+            <FooterLinksList section={sections.about} />
+            <EcosystemLinks ecosystem={ecosystem} />
+          </motion.div>
 
           {/* Services Links */}
           <FooterLinksSection section={sections.services} delay={0.2} />
@@ -314,6 +337,14 @@ function FooterLinksSection({ section, delay }: { section: FooterSection; delay:
       viewport={{ once: true }}
       transition={{ duration: 0.5, delay }}
     >
+      <FooterLinksList section={section} />
+    </motion.div>
+  );
+}
+
+function FooterLinksList({ section }: { section: FooterSection }) {
+  return (
+    <div>
       <h4 className="text-lg font-semibold mb-6">{section.title}</h4>
       <ul className="space-y-3">
         {section.links.map((link, index) => (
@@ -330,6 +361,31 @@ function FooterLinksSection({ section, delay }: { section: FooterSection; delay:
           </li>
         ))}
       </ul>
-    </motion.div>
+    </div>
+  );
+}
+
+// Plain <a href> rendered server-side so crawlers follow it to the other
+// products; no noreferrer/nofollow on purpose (referral traffic + link equity).
+function EcosystemLinks({ ecosystem }: { ecosystem: FooterEcosystem }) {
+  return (
+    <div>
+      <h4 className="text-lg font-semibold mb-6">{ecosystem.title}</h4>
+      <ul className="space-y-3">
+        {ecosystem.links.map((product) => (
+          <li key={product.href}>
+            <a
+              href={product.href}
+              target="_blank"
+              rel="noopener"
+              className="block text-sm text-gray-300 hover:text-white transition-colors"
+            >
+              <span className="font-medium">{product.name}</span>
+              <span className="block text-xs text-gray-400 mt-1">{product.description}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }

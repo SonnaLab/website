@@ -45,6 +45,14 @@
       ]
     }
   },
+  "ecosystem": {
+    "title": "Ecosistema SonnaLab",
+    "links": [
+      { "name": "Lebocheur", "description": "Exámenes, universidades y candidaturas", "href": "https://lebocheur.com/" },
+      { "name": "Lecolt", "description": "La plataforma de los artistas independientes", "href": "https://lecolt.com/" },
+      { "name": "Lescopr", "description": "Monitorización de aplicaciones y seguimiento de errores", "href": "https://lescopr.com/" }
+    ]
+  },
   "social": {
     "title": "Síguenos",
     "description": "Únase a nuestra comunidad",
