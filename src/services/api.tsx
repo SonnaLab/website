@@ -154,19 +154,6 @@ export interface Article {
   facebook_post_text?: string;
 }
 
-export interface ArticleImageOption {
-  id: string;
-  provider: string;
-  url: string;
-  url_regular?: string;
-  url_full?: string;
-  url_small?: string;
-  download_url?: string;
-  alt?: string;
-  query?: string;
-  credit?: Record<string, unknown>;
-}
-
 export interface NewsPrompt {
   id: string;
   title: string;
@@ -174,41 +161,6 @@ export interface NewsPrompt {
   category?: string;
   created_at: string;
   updated_at: string;
-}
-
-export interface NewsAIPrompt {
-  id: string;
-  generation_id: number;
-  client_id?: string | null;
-  editorial_calendar_id?: number | null;
-  keyword?: string | null;
-  title?: string | null;
-  locale?: string | null;
-  country_id?: string | null;
-  article_format?: string | null;
-  status: string;
-  attempt_count?: number | null;
-  push_status?: string | null;
-  push_endpoint?: string | null;
-  reason?: string | null;
-  error_message?: string | null;
-  push_error_message?: string | null;
-  prompt_system?: string | null;
-  prompt_user?: string | null;
-  prompt_version?: string | null;
-  seo_rules_snapshot?: Array<Record<string, unknown>> | null;
-  generation_payload?: Record<string, unknown> | null;
-  push_response?: Record<string, unknown> | null;
-  model_used?: string | null;
-  provider?: string | null;
-  temperature?: number | null;
-  prompt_tokens?: number | null;
-  completion_tokens?: number | null;
-  total_tokens?: number | null;
-  generation_time_ms?: number | null;
-  created_at: string;
-  updated_at: string;
-  completed_at?: string | null;
 }
 
 export interface WeeklyObjective {
@@ -236,41 +188,6 @@ export interface CalendarEntry {
   status: ArticleStatus;
   locale?: string;
   article_id?: string;
-}
-
-export interface AICalendarItem {
-  id: number;
-  keyword: string;
-  locale: string;
-  topic_cluster?: string | null;
-  article_format: string;
-  content_angle?: string | null;
-  suggested_title?: string | null;
-  priority: number;
-  scheduled_for: string;
-  status: string;
-  rationale?: string | null;
-}
-
-export interface StrategicObjective {
-  id: number;
-  client_id: string;
-  objective_type: string;
-  title: string;
-  description: string;
-  priority: number;
-  weight: number;
-  target_locales: string[];
-  target_countries: string[];
-  target_topics: string[];
-  target_keywords: string[];
-  target_formats: string[];
-  target_phase: string;
-  success_metrics: Record<string, number>;
-  constraints: Record<string, unknown>;
-  is_active: boolean;
-  valid_from: string;
-  valid_until?: string | null;
 }
 
 export interface BlogCategorySummary {
@@ -1057,19 +974,7 @@ class ApiService {
   async adminNewsUpdatePrompt(id: string, payload: Partial<NewsPrompt>) { return (await this.client.patch(`/api/v1/admin/news/prompts/${id}`, { prompt: payload })).data; }
   async adminNewsDeletePrompt(id: string) { return (await this.client.delete(`/api/v1/admin/news/prompts/${id}`)).data; }
 
-  async adminNewsAIPrompts(params?: { limit?: number }): Promise<{ prompts: NewsAIPrompt[] }> { return (await this.client.get('/api/v1/admin/news/ai-prompts', { params })).data; }
-  async adminNewsAIPrompt(id: string): Promise<{ prompt: NewsAIPrompt }> { return (await this.client.get(`/api/v1/admin/news/ai-prompts/${id}`)).data; }
-  async adminNewsRestartAIPrompt(id: string): Promise<{ generation: any; prompt: NewsAIPrompt }> { return (await this.client.post(`/api/v1/admin/news/ai-prompts/${id}/restart`)).data; }
-  async adminNewsAIReviewPrompt(id: string, payload: { action: 'approve' | 'reject' | 'rebuild' | 'auto'; notes?: string }): Promise<any> { return (await this.client.patch(`/api/v1/admin/news/ai-prompts/${id}/review`, payload)).data; }
-  async adminNewsDeleteAIPrompt(id: string): Promise<{ success: boolean }> { return (await this.client.delete(`/api/v1/admin/news/ai-prompts/${id}`)).data; }
-
   async adminNewsCalendar(params?: { year?: number; month?: number }) { return (await this.client.get('/api/v1/admin/news/calendar', { params })).data; }
-  async adminNewsAICalendar(params?: { view?: 'weekly' | 'monthly' | 'daily'; week_start?: string; year?: number; month?: number; date?: string }) { return (await this.client.get('/api/v1/admin/news/ai-calendar', { params })).data; }
-  async adminNewsAIApplyCalendarReview(payload: { week_start: string; max_items_per_client: number }): Promise<{ generation: any; items: AICalendarItem[] }> { return (await this.client.post('/api/v1/admin/news/ai-calendar/apply-review', payload)).data; }
-  async adminNewsArticleImages(params: { query: string; locale?: string; limit?: number }): Promise<{ images: ArticleImageOption[] }> { return (await this.client.get('/api/v1/admin/news/article-images', { params, timeout: 30000 })).data; }
-  async adminNewsAIGenerateArticle(item: AICalendarItem): Promise<{ event_status: string; generation: any; article?: Article | null }> { return (await this.client.post('/api/v1/admin/news/ai-calendar/generate-article', { item }, { timeout: 210000 })).data; }
-  async adminNewsAIGenerateNextArticle(): Promise<{ event_status: string; generation: any; item: AICalendarItem; article?: Article | null }> { return (await this.client.post('/api/v1/admin/news/ai-calendar/generate-next-article', undefined, { timeout: 210000 })).data; }
-  async adminNewsAIStrategicObjectives(): Promise<{ objectives: StrategicObjective[] }> { return (await this.client.get('/api/v1/admin/news/ai-strategic-objectives')).data; }
 
   async adminNewsStrategy() { return (await this.client.get('/api/v1/admin/news/strategy')).data; }
   async adminNewsSaveStrategy(payload: Partial<NewsStrategy>) { return (await this.client.patch('/api/v1/admin/news/strategy', { strategy: payload })).data; }
@@ -1080,7 +985,6 @@ class ApiService {
   async adminNewsDeleteObjective(id: string) { return (await this.client.delete(`/api/v1/admin/news/objectives/${id}`)).data; }
 
   async adminNewsStats() { return (await this.client.get('/api/v1/admin/news/stats')).data; }
-  async adminNewsDeleteFailedPrompts() { return (await this.client.delete('/api/v1/admin/news/ai-prompts/failed')).data; }
 
   async adminSocialArticleStatus(articleId: string) { return (await this.client.get(`/api/v1/admin/social/articles/${articleId}/status`)).data; }
   async adminSocialPublishLinkedin(articleId: string) { return (await this.client.post(`/api/v1/admin/social/articles/${articleId}/publish_linkedin`)).data; }
@@ -1193,11 +1097,8 @@ class ApiService {
   // ──────────────────────────────────────────────────
   async adminLesankofaModels()            { return (await this.client.get('/api/v1/admin/lesankofa/models')).data; }
   async adminLesankofaModelStats()        { return (await this.client.get('/api/v1/admin/lesankofa/models/stats')).data; }
-  async adminLesankofaModel(id: string)   { return (await this.client.get(`/api/v1/admin/lesankofa/models/${id}`)).data; }
   async adminLesankofaModelToggle(id: string) { return (await this.client.post(`/api/v1/admin/lesankofa/models/${id}/toggle`)).data; }
   async adminLesankofaClients()           { return (await this.client.get('/api/v1/admin/lesankofa/clients')).data; }
-  async adminLesankofaClientDetail(id: string) { return (await this.client.get(`/api/v1/admin/lesankofa/clients/${id}`)).data; }
-  async adminLesankofaClientUpdate(id: string, payload: Record<string, unknown>) { return (await this.client.patch(`/api/v1/admin/lesankofa/clients/${id}`, payload)).data; }
   async adminLesankofaTasks()             { return (await this.client.get('/api/v1/admin/lesankofa/tasks')).data; }
   async adminLesankofaSchema()            { return (await this.client.get('/api/v1/admin/lesankofa/schema')).data; }
   async adminLesankofaContainers()        { return (await this.client.get('/api/v1/admin/lesankofa/containers')).data; }

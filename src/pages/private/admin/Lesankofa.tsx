@@ -5,12 +5,10 @@ import { toast } from 'sonner';
 
 import { apiService } from '@/services/api';
 import { Modal } from '@/components/common/Modal';
-import { StepperModal } from '@/components/common/StepperModal';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/common/Tabs';
 import { PageHeader } from '@/components/private/common/PageHeader';
 import { StatCard, StatRow } from '@/components/private/common/StatRow';
 import { PaginationBar,
-  DataTablePagination, usePagination,
   DataTable, DataTableAction, DataTableBody, DataTableEmpty, DataTableHead, DataTableRow, DataTableSearch, DataTableSelectionBar,
   DataTableSelectTd, DataTableSelectTh, DataTableTd, DataTableTh, DataTableToolbar, exportRowsCsv, filterRows, useRowSelection,
 } from '@/components/common/DataTable';
@@ -31,16 +29,12 @@ import {
   ZapIcon,
   LayersIcon,
   UsersIcon,
-  ServerIcon,
   TrendingUpIcon,
   CheckCircle2Icon,
   AlertTriangleIcon,
   XCircleIcon,
   ChevronDownIcon,
-  CalendarDaysIcon,
-  GlobeIcon,
   TargetIcon,
-  FileTextIcon,
   MegaphoneIcon,
   MegaphoneOffIcon,
   ClipboardListIcon,
@@ -89,46 +83,9 @@ interface AIStatsRow {
   total_tokens_today: number;
 }
 
+/** A row of GET /admin/lesankofa/clients (the DSV client list); only the flag is read here. */
 interface AIClientRow {
-  id: string;
-  name: string;
-  slug: string;
   is_active: boolean;
-  articles_total: number;
-  articles_success: number;
-  articles_failed: number;
-  articles_pending: number;
-  daily_generation_capacity: number;
-  last_generation: string | null;
-}
-
-// 3 paliers exposés côté admin — miroir de DAILY_GENERATION_CAPACITY_TIERS
-// (src/models/client.py, ai.sonnalab.com). Fixés le 2026-08-05.
-const CAPACITY_TIERS = [
-  { value: 4,  label: 'Faible — 4/jour' },
-  { value: 5,  label: 'Standard — 5/jour' },
-  { value: 10, label: 'Élevée — 10/jour' },
-] as const;
-
-interface AIClientDetail extends AIClientRow {
-  tagline?: string;
-  description_short?: string;
-  industry?: string;
-  website_url?: string;
-  primary_locale?: string;
-  languages?: string[];
-  geographic_zones?: string[];
-  tone_of_voice?: string;
-  objectives?: string[];
-  target_audience?: Array<{ persona: string; pain_points?: string[] }>;
-  content_pillars?: string[];
-  brand_keywords?: string[];
-  competitor_keywords?: string[];
-  key_features?: string[];
-  integrations?: string[];
-  pricing_tiers?: Array<{ name: string; price: number; currency?: string; billing?: string }>;
-  push_endpoint?: string;
-  created_at?: string;
 }
 
 // ─────────────────────────────────────────────
@@ -143,18 +100,6 @@ function fmtDate(iso?: string | null) {
 function fmtDateShort(iso?: string | null) {
   if (!iso) return '—';
   return new Intl.DateTimeFormat('fr', { day: '2-digit', month: 'short', year: 'numeric' }).format(new Date(iso));
-}
-
-function StatusBadgeLocal({ status }: { status: string }) {
-  const map: Record<string, { variant: 'default' | 'destructive' | 'outline' | 'secondary'; label: string }> = {
-    running: { variant: 'default',     label: 'En cours'   },
-    idle:    { variant: 'secondary',   label: 'Idle'       },
-    error:   { variant: 'destructive', label: 'Erreur'     },
-    active:  { variant: 'default',     label: 'Actif'      },
-    paused:  { variant: 'outline',     label: 'Pausé'      },
-  };
-  const m = map[status] ?? { variant: 'outline' as const, label: status };
-  return <Badge variant={m.variant}>{m.label}</Badge>;
 }
 
 // ─────────────────────────────────────────────
@@ -648,445 +593,7 @@ function ModelsTab() {
   );
 }
 
-// ─────────────────────────────────────────────
-// Clients Tab
-// ─────────────────────────────────────────────
-
-function ClientsTab() {
-  const { t: tc } = useTranslation('common');
-  const [q,                  setQ]                  = useState('');
-  const [clients,            setClients]            = useState<AIClientRow[] | null>(null);
-  const [loading,            setLoading]            = useState(true);
-  const [error,              setError]              = useState<string | null>(null);
-  const [selectedClient,     setSelectedClient]     = useState<AIClientRow | null>(null);
-  const [clientDetail,       setClientDetail]       = useState<AIClientDetail | null>(null);
-  const [detailLoading,      setDetailLoading]      = useState(false);
-
-  const loadClients = () => {
-    apiService.adminLesankofaClients()
-      .then(data => setClients(data.clients ?? data))
-      .catch(e => setError(e.message))
-      .finally(() => setLoading(false));
-  };
-  useEffect(() => { loadClients(); }, []);
-
-  const visibleClients = useMemo(
-    () => (clients ? filterRows(clients, q, (c) => [c.name, c.slug]) : null),
-    [clients, q],
-  );
-  const pager = usePagination(visibleClients ?? [], q);
-  const selection = useRowSelection(visibleClients ?? [], (c) => c.id);
-
-  // Bulk: same daily capacity for every selected client.
-  async function bulkCapacity(capacity: number) {
-    const results = await Promise.allSettled(
-      selection.selectedRows.map((c) => apiService.adminLesankofaClientUpdate(c.id, { daily_generation_capacity: capacity })),
-    );
-    if (results.some((r) => r.status === 'rejected')) toast.error(tc('table.bulkFailed'));
-    else toast.success(tc('table.bulkDone', { count: results.length }));
-    selection.clear(); loadClients();
-  }
-
-  function exportSelection() {
-    exportRowsCsv('lesankofa-clients', [
-      ['Client', (c) => c.name],
-      ['Slug', (c) => c.slug],
-      ['Total articles', (c) => c.articles_total],
-      ['Succès', (c) => c.articles_success],
-      ['Échecs', (c) => c.articles_failed],
-      ['Capacité', (c) => c.daily_generation_capacity],
-      ['Dernière génération', (c) => c.last_generation ?? ''],
-      ['Statut', (c) => (c.is_active ? 'Actif' : 'Inactif')],
-    ], selection.selectedRows);
-  }
-
-  useEffect(() => {
-    if (!selectedClient) { setClientDetail(null); return; }
-    setDetailLoading(true);
-    setClientDetail(null);
-    apiService.adminLesankofaClientDetail(selectedClient.id)
-      .then(setClientDetail)
-      .catch(() => setClientDetail(selectedClient as AIClientDetail))
-      .finally(() => setDetailLoading(false));
-  }, [selectedClient]);
-
-  const [editingClient, setEditingClient] = useState<AIClientRow | null>(null);
-
-  function handleCapacityUpdated(clientId: string, newCapacity: number) {
-    setClients(prev => prev?.map(c => c.id === clientId ? { ...c, daily_generation_capacity: newCapacity } : c) ?? prev);
-  }
-
-  return (
-    <div className="space-y-4">
-      {error && (
-        <p className="text-sm text-destructive bg-destructive/10 rounded-lg px-4 py-3">Erreur : {error}</p>
-      )}
-      <DataTableToolbar>
-        <DataTableSearch value={q} onChange={setQ} />
-      </DataTableToolbar>
-
-      <DataTableSelectionBar count={selection.count} onClear={selection.clear} onExport={exportSelection}>
-        <select
-          className="adm-select adm-select--sm"
-          aria-label="Capacité"
-          value=""
-          onChange={(e) => { if (e.target.value) bulkCapacity(Number(e.target.value)); }}
-        >
-          <option value="">Capacité…</option>
-          {CAPACITY_TIERS.map((tier) => <option key={tier.value} value={tier.value}>{tier.label}</option>)}
-        </select>
-      </DataTableSelectionBar>
-
-      <DataTable>
-        <DataTableHead>
-          <DataTableRow>
-            <DataTableSelectTh checked={selection.allChecked} indeterminate={selection.someChecked} onChange={selection.toggleAll} ariaLabel={tc('table.selectAll')} />
-            <DataTableTh>Client</DataTableTh>
-            <DataTableTh>Total articles</DataTableTh>
-            <DataTableTh>Succès</DataTableTh>
-            <DataTableTh>Échecs</DataTableTh>
-            <DataTableTh>Capacité</DataTableTh>
-            <DataTableTh>Dernière génération</DataTableTh>
-            <DataTableTh>Statut</DataTableTh>
-            <DataTableTh>Actions</DataTableTh>
-          </DataTableRow>
-        </DataTableHead>
-        <DataTableBody>
-          {!clients && !error && <DataTableEmpty label="Chargement…" />}
-          {visibleClients && visibleClients.length === 0 && (
-            <DataTableEmpty icon={<UsersIcon size={28} />} label={q ? tc('table.noResults', { query: q }) : 'Aucun client'} />
-          )}
-          {pager.pageRows.map(c => (
-            <DataTableRow key={c.id}>
-              <DataTableSelectTd checked={selection.isSelected(c.id)} onChange={(checked) => selection.toggle(c.id, checked)} ariaLabel={tc('table.selectRow')} />
-              <DataTableTd>
-                <div className="font-medium text-foreground">{c.name}</div>
-                <div className="text-xs text-muted-foreground">{c.slug}</div>
-              </DataTableTd>
-              <DataTableTd><span className="font-semibold">{c.articles_total}</span></DataTableTd>
-              <DataTableTd>{c.articles_success}</DataTableTd>
-              <DataTableTd>{c.articles_failed > 0
-                ? <span className="text-destructive font-medium">{c.articles_failed}</span>
-                : 0}
-              </DataTableTd>
-              <DataTableTd>{c.daily_generation_capacity}/jour</DataTableTd>
-              <DataTableTd>{fmtDate(c.last_generation)}</DataTableTd>
-              <DataTableTd><StatusBadgeLocal status={c.is_active ? 'active' : 'paused'} /></DataTableTd>
-              <DataTableTd>
-                <div className="adm-table__actions">
-                  <DataTableAction icon={EyeIcon} label="Détails" onClick={() => setSelectedClient(c)} />
-                  <DataTableAction icon={PenLineIcon} label="Modifier" onClick={() => setEditingClient(c)} />
-                </div>
-              </DataTableTd>
-            </DataTableRow>
-          ))}
-        </DataTableBody>
-      </DataTable>
-      <DataTablePagination {...pager} />
-
-      {/* Client detail modal (preview, multi-étapes) */}
-      {selectedClient && (
-        <ClientDetailModal
-          client={selectedClient}
-          detail={clientDetail}
-          loading={detailLoading}
-          onClose={() => setSelectedClient(null)}
-        />
-      )}
-
-      {/* Client update modal (multi-étapes) */}
-      {editingClient && (
-        <ClientUpdateModal
-          client={editingClient}
-          onClose={() => setEditingClient(null)}
-          onUpdated={handleCapacityUpdated}
-        />
-      )}
-    </div>
-  );
-}
-
-const DETAIL_STEPS = ['Identité', 'Capacité & articles', 'Stratégie éditoriale'] as const;
-
-function ClientDetailModal({
-  client, detail, loading, onClose
-}: {
-  client: AIClientRow;
-  detail: AIClientDetail | null;
-  loading: boolean;
-  onClose: () => void;
-}) {
-  const d = detail ?? client;
-  const [step, setStep] = useState(0);
-  const weeklyCap = d.daily_generation_capacity * 5;
-
-  return (
-    <StepperModal
-      open
-      onClose={onClose}
-      title={d.name}
-      subtitle={(d as AIClientDetail).tagline}
-      badge={<span className="flex items-center gap-1">{d.is_active ? <CheckCircle2Icon size={9} /> : <XCircleIcon size={9} />}{d.is_active ? 'Actif' : 'Inactif'}</span>}
-      size="lg"
-      steps={DETAIL_STEPS}
-      currentStep={step}
-      onBack={() => setStep(s => s - 1)}
-      onNext={() => setStep(s => s + 1)}
-    >
-      <div className="space-y-6">
-          {loading && (
-            <p className="text-sm text-muted-foreground text-center py-4">Chargement…</p>
-          )}
-
-          {step === 0 && (
-            <>
-              <Section title="Identité">
-                <div className="grid grid-cols-2 gap-x-6 gap-y-2 text-sm">
-                  <Field label="Slug"      value={d.slug} />
-                  <Field label="Industrie" value={(d as AIClientDetail).industry ?? '—'} />
-                  <Field label="Locale"    value={(d as AIClientDetail).primary_locale ?? '—'} />
-                  <Field label="Langues"   value={((d as AIClientDetail).languages ?? []).join(', ') || '—'} />
-                  {(d as AIClientDetail).website_url && (
-                    <Field label="Site" value={
-                      <a href={(d as AIClientDetail).website_url!} target="_blank" rel="noreferrer"
-                         className="text-primary hover:underline text-xs">{(d as AIClientDetail).website_url}</a>
-                    } />
-                  )}
-                  {(d as AIClientDetail).push_endpoint && (
-                    <Field label="Push endpoint" value={
-                      <span className="font-mono text-xs break-all">{(d as AIClientDetail).push_endpoint}</span>
-                    } />
-                  )}
-                </div>
-                {(d as AIClientDetail).description_short && (
-                  <p className="mt-2 text-sm text-muted-foreground">{(d as AIClientDetail).description_short}</p>
-                )}
-              </Section>
-              {(d as AIClientDetail).created_at && (
-                <p className="text-xs text-muted-foreground">Créé le {fmtDate((d as AIClientDetail).created_at)}</p>
-              )}
-            </>
-          )}
-
-          {step === 1 && (
-            <>
-              <Section title="Capacité de génération">
-                <div className="flex items-center gap-2">
-                  <span className="flex items-center justify-center size-8 rounded-lg bg-muted/60 text-foreground">
-                    <ZapIcon size={16} />
-                  </span>
-                  <div className="leading-tight whitespace-nowrap">
-                    <span className="text-lg font-bold">{d.daily_generation_capacity}/jour</span>
-                    <span className="ml-1.5 text-xs text-muted-foreground">soit {weeklyCap}/semaine</span>
-                  </div>
-                </div>
-                <p className="text-xs text-muted-foreground mt-2">
-                  Plafond appliqué à la PROCHAINE génération du calendrier hebdomadaire — jamais rétroactif sur une semaine déjà planifiée.
-                </p>
-              </Section>
-
-              <Section title="Articles générés">
-                <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-                  {[
-                    { label: 'Total',    value: d.articles_total,   icon: <LayersIcon       size={16} />, color: 'text-foreground' },
-                    { label: 'Succès',   value: d.articles_success, icon: <CheckCircle2Icon size={16} />, color: 'text-green-600' },
-                    { label: 'Échecs',   value: d.articles_failed,  icon: <XCircleIcon      size={16} />, color: d.articles_failed > 0 ? 'text-destructive' : 'text-foreground' },
-                    { label: 'En cours', value: d.articles_pending, icon: <RefreshCwIcon    size={16} />, color: 'text-foreground' },
-                  ].map(({ label, value, icon, color }) => (
-                    <div key={label} className="flex items-center gap-2">
-                      <span className={`flex items-center justify-center size-8 rounded-lg bg-muted/60 ${color}`}>
-                        {icon}
-                      </span>
-                      <div className="leading-tight whitespace-nowrap">
-                        <span className={`text-lg font-bold ${color}`}>{value}</span>
-                        <span className="ml-1.5 text-xs text-muted-foreground">{label}</span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-                <p className="text-xs text-muted-foreground mt-2">Dernière génération : {fmtDate(d.last_generation)}</p>
-              </Section>
-            </>
-          )}
-
-          {step === 2 && (
-            <>
-              {((d as AIClientDetail).content_pillars?.length ?? 0) > 0 && (
-                <Section title="Piliers de contenu">
-                  <TagList items={(d as AIClientDetail).content_pillars!} />
-                </Section>
-              )}
-              {((d as AIClientDetail).objectives?.length ?? 0) > 0 && (
-                <Section title="Objectifs">
-                  <ul className="list-disc list-inside text-sm text-muted-foreground space-y-0.5">
-                    {(d as AIClientDetail).objectives!.map((o, i) => <li key={i}>{o}</li>)}
-                  </ul>
-                </Section>
-              )}
-              {((d as AIClientDetail).brand_keywords?.length ?? 0) > 0 && (
-                <Section title="Mots-clés marque">
-                  <TagList items={(d as AIClientDetail).brand_keywords!} />
-                </Section>
-              )}
-              {((d as AIClientDetail).competitor_keywords?.length ?? 0) > 0 && (
-                <Section title="Mots-clés concurrents">
-                  <TagList items={(d as AIClientDetail).competitor_keywords!} />
-                </Section>
-              )}
-              {((d as AIClientDetail).key_features?.length ?? 0) > 0 && (
-                <Section title="Fonctionnalités clés">
-                  <TagList items={(d as AIClientDetail).key_features!} />
-                </Section>
-              )}
-              {((d as AIClientDetail).integrations?.length ?? 0) > 0 && (
-                <Section title="Intégrations">
-                  <TagList items={(d as AIClientDetail).integrations!} />
-                </Section>
-              )}
-              {((d as AIClientDetail).geographic_zones?.length ?? 0) > 0 && (
-                <Section title="Zones géographiques">
-                  <TagList items={(d as AIClientDetail).geographic_zones!} />
-                </Section>
-              )}
-              {(d as AIClientDetail).tone_of_voice && (
-                <Section title="Tonalité">
-                  <p className="text-sm">{(d as AIClientDetail).tone_of_voice}</p>
-                </Section>
-              )}
-              {((d as AIClientDetail).pricing_tiers?.length ?? 0) > 0 && (
-                <Section title="Offres tarifaires">
-                  <div className="space-y-1">
-                    {(d as AIClientDetail).pricing_tiers!.map((t, i) => (
-                      <div key={i} className="flex items-center justify-between text-sm">
-                        <span>{t.name}</span>
-                        <span className="font-mono text-muted-foreground">{t.price === 0 ? 'Gratuit' : `${t.price} ${t.currency ?? '€'} / ${t.billing ?? 'mois'}`}</span>
-                      </div>
-                    ))}
-                  </div>
-                </Section>
-              )}
-            </>
-          )}
-        </div>
-    </StepperModal>
-  );
-}
-
-function ClientUpdateModal({
-  client, onClose, onUpdated,
-}: {
-  client: AIClientRow;
-  onClose: () => void;
-  onUpdated: (clientId: string, newCapacity: number) => void;
-}) {
-  const UPDATE_STEPS = ['Client', 'Capacité', 'Confirmation'] as const;
-  const [step, setStep] = useState(0);
-  const [capacity, setCapacity] = useState(client.daily_generation_capacity);
-  const [saving, setSaving] = useState(false);
-  const [saveError, setSaveError] = useState<string | null>(null);
-  const [saved, setSaved] = useState(false);
-
-  async function handleSave() {
-    setSaving(true);
-    setSaveError(null);
-    try {
-      await apiService.adminLesankofaClientUpdate(client.id, { daily_generation_capacity: capacity });
-      onUpdated(client.id, capacity);
-      setSaved(true);
-      setStep(2);
-    } catch (e) {
-      setSaveError(e instanceof Error ? e.message : 'Erreur inconnue');
-    } finally {
-      setSaving(false);
-    }
-  }
-
-  return (
-    <StepperModal
-      open
-      onClose={onClose}
-      title={`Modifier ${client.name}`}
-      size="md"
-      steps={UPDATE_STEPS}
-      currentStep={step}
-      onBack={() => setStep(s => s - 1)}
-      onNext={() => step === 1 ? handleSave() : setStep(s => s + 1)}
-      nextLabel={step === 1 ? (saving ? 'Enregistrement…' : 'Enregistrer') : 'Suivant'}
-      nextDisabled={step === 1 && saving}
-    >
-      <div className="space-y-6">
-        {step === 0 && (
-          <Section title="Client concerné">
-            <div className="grid grid-cols-2 gap-x-6 gap-y-2 text-sm">
-              <Field label="Nom"  value={client.name} />
-              <Field label="Slug" value={client.slug} />
-              <Field label="Capacité actuelle" value={`${client.daily_generation_capacity}/jour`} />
-              <Field label="Statut" value={client.is_active ? 'Actif' : 'Inactif'} />
-            </div>
-          </Section>
-        )}
-
-        {step === 1 && (
-          <Section title="Capacité de génération quotidienne">
-            <p className="text-xs text-muted-foreground mb-3">
-              S'applique à la PROCHAINE génération du calendrier hebdomadaire (lundi-vendredi) — jamais rétroactif sur une semaine déjà planifiée.
-            </p>
-            <div className="space-y-2">
-              {CAPACITY_TIERS.map(tier => (
-                <label
-                  key={tier.value}
-                  className={`flex items-center gap-3 rounded-lg border px-3 py-2.5 cursor-pointer transition-colors ${
-                    capacity === tier.value ? 'border-primary bg-primary/5' : 'border-border hover:bg-muted/40'
-                  }`}
-                >
-                  <input
-                    type="radio"
-                    name="capacity-tier"
-                    checked={capacity === tier.value}
-                    onChange={() => setCapacity(tier.value)}
-                  />
-                  <span className="text-sm font-medium">{tier.label}</span>
-                  <span className="ml-auto text-xs text-muted-foreground">{tier.value * 5}/semaine</span>
-                </label>
-              ))}
-            </div>
-            {saveError && (
-              <p className="text-sm text-destructive mt-3">Erreur : {saveError}</p>
-            )}
-          </Section>
-        )}
-
-        {step === 2 && saved && (
-          <Section title="Confirmation">
-            <p className="text-sm flex items-center gap-2">
-              <CheckCircle2Icon size={16} className="text-green-600" />
-              Capacité de {client.name} mise à jour : {capacity}/jour ({capacity * 5}/semaine).
-            </p>
-          </Section>
-        )}
-      </div>
-    </StepperModal>
-  );
-}
-
 // ─── Small reusable pieces for detail modals ─
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <div>
-      <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">{title}</h4>
-      {children}
-    </div>
-  );
-}
-function TagList({ items }: { items: string[] }) {
-  return (
-    <div className="flex flex-wrap gap-1.5">
-      {items.map((t, i) => (
-        <span key={i} className="rounded-md bg-muted border border-border px-2 py-0.5 text-xs">{t}</span>
-      ))}
-    </div>
-  );
-}
 function Field({ label, value }: { label: string; value: React.ReactNode }) {
   return (
     <div className="flex flex-col gap-0.5">
@@ -1177,7 +684,7 @@ function GenerationControlToggle() {
 // Page root
 // ─────────────────────────────────────────────
 
-const VALID_TABS = ['overview', 'models', 'clients', 'model', ...DSV_TABS] as const;
+const VALID_TABS = ['overview', 'models', 'model', ...DSV_TABS] as const;
 type TabValue = typeof VALID_TABS[number];
 
 function readHashTab(): TabValue {
@@ -1229,7 +736,6 @@ export default function AdminLesankofa() {
         <TabsList className="lsk-tabs">
           <TabsTrigger value="overview"       icon={<TrendingUpIcon   size={14} />}>Overview</TabsTrigger>
           <TabsTrigger value="models"         icon={<BrainIcon        size={14} />}>Modèles</TabsTrigger>
-          <TabsTrigger value="clients"        icon={<UsersIcon        size={14} />}>Clients</TabsTrigger>
           <TabsTrigger value="model"          icon={<LayersIcon       size={14} />}>Schéma</TabsTrigger>
           <TabsTrigger value="validation"     icon={<ClipboardListIcon size={14} />} count={dsvState.figures.inReview ?? undefined}>Validation</TabsTrigger>
           <TabsTrigger value="decisions"      icon={<TargetIcon       size={14} />}>Décisions</TabsTrigger>
@@ -1243,9 +749,6 @@ export default function AdminLesankofa() {
         </TabsContent>
         <TabsContent value="models">
           <ModelsTab />
-        </TabsContent>
-        <TabsContent value="clients">
-          <ClientsTab />
         </TabsContent>
         <TabsContent value="model">
           <SchemaTab />
