@@ -61,7 +61,6 @@ export default function Projects() {
       icon: Palette,
       website: 'https://lecolt.com',
       category: 'Art & Créativité',
-      comingSoon: true,
     },
   ];
 

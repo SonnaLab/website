@@ -94,35 +94,39 @@
         "badge": "Creative Economy",
         "title": "Lecolt",
         "tagline": "Art in Its Purest Form",
-        "description": "Lecolt redefines the artistic economy. A fair platform connecting artists, fans, and organizers, guaranteeing fair pay and a minimum income for every creator through a unique solidarity model.",
+        "description": "Lecolt redefines the artistic economy. A fair platform connecting artists, fans, and organizers, helping every creator build a monthly income that does not depend on view counts, through a unique solidarity model.",
         "features": {
-            "title": "Upcoming Features",
+            "title": "The Lecolt Model",
             "list": [
-                "Exclusive short video content for artists",
-                "Simplified booking system",
-                "Solidarity fund with guaranteed income",
-                "Interdisciplinary network (music, dance, visual arts)",
-                "Circular and fair economy",
-                "Selective and authentic community"
+                "Direct booking, no agency between artists and organizers",
+                "Fans support the artists they love directly",
+                "Artworks sold directly to the public",
+                "Shared pot: 10% of every booking, split equally",
+                "Artist status reviewed by hand by the team",
+                "Every discipline: music, painting, beatmaking, singing"
             ]
         },
         "tech": {
-            "title": "Planned Technologies",
-            "stack": ["React Native", "Node.js", "MongoDB", "Stripe", "AI/ML", "WebRTC"]
+            "title": "Technologies",
+            "stack": [
+                "Vue.js",
+                "FastAPI",
+                "Python",
+                "PostgreSQL",
+                "Redis",
+                "Stripe"
+            ]
         },
         "highlights": [
             "Innovative solidarity model",
-            "Guaranteed fair pay",
+            "Fair pay",
             "Authentic experience without intermediaries",
             "Focus on quality over quantity"
         ],
         "cta": {
             "visit": "Visit Lecolt",
-            "demo": "Join the Waitlist",
-            "notify": "Join the Waitlist",
-            "learn": "Learn More"
-        },
-        "launch": "Planned launch: Spring 2026"
+            "demo": "Contact Us"
+        }
     },
     "ecosystem": {
         "title": "A Cohesive Ecosystem",

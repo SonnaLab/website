@@ -45,15 +45,39 @@
     "badge": "Kreativwirtschaft",
     "title": "Lecolt",
     "tagline": "Kunst in ihrer reinsten Form",
-    "description": "Lecolt definiert die Kunstwirtschaft neu. Eine faire Plattform, die Künstler, Fans und Veranstalter verbindet und durch ein einzigartiges Solidaritätsmodell ein Mindesteinkommen für jeden Kreativen garantiert.",
+    "description": "Lecolt definiert die Kunstwirtschaft neu. Eine faire Plattform, die Künstler, Fans und Veranstalter verbindet und jedem Kreativen durch ein einzigartiges Solidaritätsmodell hilft, ein monatliches Einkommen aufzubauen, das nicht von Aufrufzahlen abhängt.",
     "features": {
-      "title": "Kommende Funktionen",
-      "list": ["Exklusive Kurzvideos für Künstler","Vereinfachtes Buchungssystem","Solidaritätsfonds mit garantiertem Einkommen","Interdisziplinäres Netzwerk (Musik, Tanz, Bildende Kunst)","Kreislauf- und Fairwirtschaft","Selektive und authentische Gemeinschaft"]
+      "title": "Das Lecolt-Modell",
+      "list": [
+        "Direktes Booking, ohne Agentur zwischen Künstlern und Veranstaltern",
+        "Fans unterstützen ihre Lieblingskünstler direkt",
+        "Werke werden direkt an das Publikum verkauft",
+        "Gemeinsamer Topf: 10 % jedes Bookings, zu gleichen Teilen verteilt",
+        "Künstlerstatus wird vom Team von Hand geprüft",
+        "Alle Disziplinen: Musik, Malerei, Beatmaking, Gesang"
+      ]
     },
-    "tech": { "title": "Geplante Technologien", "stack": ["React Native","Node.js","MongoDB","Stripe","AI/ML","WebRTC"] },
-    "highlights": ["Innovatives Solidaritätsmodell","Garantierte faire Vergütung","Authentisches Erlebnis ohne Zwischenhändler","Fokus auf Qualität statt Quantität"],
-    "cta": { "visit": "Lecolt besuchen", "demo": "Warteliste beitreten", "notify": "Warteliste beitreten", "learn": "Mehr erfahren" },
-    "launch": "Geplanter Start: Frühling 2026"
+    "tech": {
+      "title": "Technologien",
+      "stack": [
+        "Vue.js",
+        "FastAPI",
+        "Python",
+        "PostgreSQL",
+        "Redis",
+        "Stripe"
+      ]
+    },
+    "highlights": [
+      "Innovatives Solidaritätsmodell",
+      "Faire Vergütung",
+      "Authentisches Erlebnis ohne Zwischenhändler",
+      "Fokus auf Qualität statt Quantität"
+    ],
+    "cta": {
+      "visit": "Lecolt besuchen",
+      "demo": "Kontakt aufnehmen"
+    }
   },
   "ecosystem": {
     "title": "Ein kohärentes Ökosystem",

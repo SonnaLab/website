@@ -45,15 +45,39 @@
     "badge": "Economia Creativa",
     "title": "Lecolt",
     "tagline": "L'Arte nella sua Forma più Pura",
-    "description": "Lecolt ridefinisce l'economia artistica. Una piattaforma equa che connette artisti, fan e organizzatori, garantendo una retribuzione equa e un reddito minimo per ogni creativo attraverso un modello di solidarietà unico.",
+    "description": "Lecolt ridefinisce l'economia artistica. Una piattaforma equa che connette artisti, fan e organizzatori, e aiuta ogni creativo a costruirsi un reddito mensile che non dipende dal numero di visualizzazioni, attraverso un modello di solidarietà unico.",
     "features": {
-      "title": "Funzionalità in Arrivo",
-      "list": ["Contenuti video brevi esclusivi per artisti","Sistema di prenotazione semplificato","Fondo di solidarietà con reddito garantito","Rete interdisciplinare (musica, danza, arti visive)","Economia circolare ed equa","Comunità selettiva e autentica"]
+      "title": "Il Modello Lecolt",
+      "list": [
+        "Booking diretto, senza agenzia tra artisti e organizzatori",
+        "I fan sostengono direttamente gli artisti che amano",
+        "Vendita delle opere direttamente al pubblico",
+        "Fondo comune: il 10% di ogni booking, ripartito in parti uguali",
+        "Status di artista esaminato a mano dal team",
+        "Tutte le discipline: musica, pittura, beatmaking, canto"
+      ]
     },
-    "tech": { "title": "Tecnologie Pianificate", "stack": ["React Native","Node.js","MongoDB","Stripe","AI/ML","WebRTC"] },
-    "highlights": ["Modello di solidarietà innovativo","Retribuzione equa garantita","Esperienza autentica senza intermediari","Focus sulla qualità piuttosto che sulla quantità"],
-    "cta": { "visit": "Visita Lecolt", "demo": "Unisciti alla Lista d'Attesa", "notify": "Unisciti alla Lista d'Attesa", "learn": "Scopri di Più" },
-    "launch": "Lancio previsto: Primavera 2026"
+    "tech": {
+      "title": "Tecnologie",
+      "stack": [
+        "Vue.js",
+        "FastAPI",
+        "Python",
+        "PostgreSQL",
+        "Redis",
+        "Stripe"
+      ]
+    },
+    "highlights": [
+      "Modello di solidarietà innovativo",
+      "Retribuzione equa",
+      "Esperienza autentica senza intermediari",
+      "Focus sulla qualità piuttosto che sulla quantità"
+    ],
+    "cta": {
+      "visit": "Visita Lecolt",
+      "demo": "Contattaci"
+    }
   },
   "ecosystem": {
     "title": "Un Ecosistema Coeso",
