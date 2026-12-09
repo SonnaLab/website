@@ -19,7 +19,6 @@ import {
   Palette,
   Calendar,
   Bell,
-  Rocket,
   Shield,
   Eye,
   Heart,
@@ -180,15 +179,6 @@ export default function Projects() {
                         <Icon className="w-4 h-4 text-black" />
                         <span className="text-sm font-medium text-black">{t(`${project.id}.badge`)}</span>
                       </div>
-
-                      {project.comingSoon && (
-                        <div className="inline-flex items-center gap-2 bg-black/5 px-4 py-2 rounded-full mb-4 ml-2">
-                          <Rocket className="w-4 h-4 text-black" />
-                          <span className="text-sm font-semibold text-black">
-                            {t(`${project.id}.launch`)}
-                          </span>
-                        </div>
-                      )}
 
                       <h2 className="text-5xl lg:text-6xl font-black text-black mb-4">
                         {t(`${project.id}.title`)}
