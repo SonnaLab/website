@@ -1013,6 +1013,152 @@
       "requests": "Requêtes aujourd’hui",
       "tokens": "Tokens aujourd’hui",
       "clients": "Clients actifs"
+    },
+    "tabs": {
+      "models": "Modèles",
+      "keys": "Clés API"
+    },
+    "models": {
+      "count_one": "{{count}} modèle",
+      "count_other": "{{count}} modèles",
+      "refresh": "Actualiser",
+      "add": "Ajouter un modèle",
+      "empty": "Aucun modèle.",
+      "bulkActivate": "Activer",
+      "bulkDeactivate": "Désactiver",
+      "columns": {
+        "model": "Modèle",
+        "provider": "Fournisseur",
+        "role": "Rôle",
+        "priority": "Priorité",
+        "status": "Statut",
+        "requestsToday": "Req. aujourd’hui",
+        "tokens": "Tokens",
+        "quotaRemaining": "Quota restant",
+        "actions": "Actions"
+      },
+      "fields": {
+        "provider": "Fournisseur",
+        "identifier": "Identifiant du modèle",
+        "name": "Nom affiché",
+        "role": "Rôle",
+        "priority": "Priorité",
+        "tier": "Offre",
+        "max_requests_per_minute": "Requêtes / minute",
+        "max_requests_per_day": "Requêtes / jour",
+        "max_tokens_per_request": "Tokens max / requête",
+        "tpm_limit": "Tokens / minute",
+        "tpd_limit": "Tokens / jour"
+      },
+      "roles": {
+        "primary": "Principal (rédaction)",
+        "fallback": "Repli"
+      },
+      "tiers": {
+        "free": "Gratuit",
+        "paid": "Payant",
+        "trial": "Essai"
+      },
+      "status": {
+        "available": "Disponible",
+        "quotaExhausted": "Quota épuisé",
+        "inactive": "Inactif",
+        "noKey": "Sans clé"
+      },
+      "actions": {
+        "details": "Détails du modèle",
+        "edit": "Modifier le modèle",
+        "activate": "Activer ce modèle",
+        "deactivate": "Désactiver ce modèle",
+        "delete": "Supprimer ce modèle",
+        "deleteDisabled": "Désactiver le modèle avant de le supprimer"
+      },
+      "detail": {
+        "lastRequest": "Dernière requête",
+        "refused": "Dernier refus d’accès",
+        "key": "Clé API",
+        "keyPresent": "Configurée"
+      },
+      "form": {
+        "createEyebrow": "Nouveau modèle",
+        "editEyebrow": "Modifier le modèle",
+        "createTitle": "Ajouter un modèle",
+        "createSubtitle": "Le routeur et le moniteur de capacité le prennent en compte dès le prochain appel, sans redéploiement.",
+        "namePlaceholder": "Ex. Claude Opus 5",
+        "submitCreate": "Ajouter le modèle",
+        "roleHint": "Un modèle de repli n’est utilisé que si aucun modèle principal ne peut répondre. À rôle égal, la priorité la plus haute passe en premier.",
+        "noLimit": "Sans limite",
+        "limitsHint": "Champ vide = sans limite. Les limites servent au moniteur de capacité ; un modèle sans quota journalier compte pour 1 000 requêtes par jour.",
+        "activateNow": "Activer le modèle dès son ajout",
+        "created": "Modèle ajouté.",
+        "updated": "Modèle enregistré."
+      },
+      "confirmDelete": {
+        "title": "Supprimer « {{name}} » ?",
+        "message": "Le modèle et son historique d’usage seront supprimés définitivement."
+      },
+      "toast": {
+        "activated": "{{name}} activé.",
+        "deactivated": "{{name}} désactivé.",
+        "deleted": "{{name}} supprimé."
+      }
+    },
+    "keys": {
+      "add": "Ajouter une clé",
+      "addFor": "Ajouter une clé {{provider}}",
+      "intro": "Les clés sont chiffrées par Lesankofa et ne sont plus jamais affichées après l’ajout : seuls les 4 derniers caractères restent visibles. Les clés de la base passent avant celles de l’environnement serveur.",
+      "vaultMissing": "La clé maîtresse de chiffrement (AI_KEYS_ENCRYPTION_KEY) manque sur le serveur Lesankofa : impossible d’ajouter une clé.",
+      "activeCount_one": "{{count}} active",
+      "activeCount_other": "{{count}} actives",
+      "empty": "Aucune clé pour ce fournisseur.",
+      "envLabel": "Environnement serveur (lecture seule)",
+      "addedOn": "Ajoutée le {{date}} par {{by}}",
+      "columns": {
+        "label": "Libellé",
+        "key": "Clé",
+        "status": "Statut",
+        "lastUsed": "Dernier usage",
+        "lastTest": "Dernier test",
+        "lastError": "Dernière erreur",
+        "actions": "Actions"
+      },
+      "status": {
+        "active": "Active",
+        "readOnly": "Lecture seule",
+        "revokedOn": "Révoquée le {{date}}",
+        "testOk": "OK",
+        "testFailed": "Échec"
+      },
+      "actions": {
+        "test": "Tester la clé",
+        "revoke": "Révoquer",
+        "delete": "Supprimer définitivement"
+      },
+      "confirmRevoke": {
+        "title": "Révoquer la clé « {{label}} » ?",
+        "message": "Elle ne sera plus jamais utilisée. Elle reste listée, révoquée, jusqu’à sa suppression."
+      },
+      "confirmDelete": {
+        "title": "Supprimer la clé « {{label}} » ?",
+        "message": "La clé révoquée sera effacée définitivement de la base."
+      },
+      "form": {
+        "eyebrow": "Nouvelle clé",
+        "title": "Ajouter une clé API",
+        "subtitle": "Elle sera chiffrée et ne sera plus jamais réaffichée.",
+        "label": "Libellé",
+        "labelPlaceholder": "Ex. Console Anthropic — compte SonnaLab",
+        "key": "Clé API",
+        "keyHint": "Coller la clé fournie par la console du fournisseur. Après l’ajout, seuls ses 4 derniers caractères restent visibles.",
+        "submit": "Ajouter la clé"
+      },
+      "toast": {
+        "created": "Clé ajoutée.",
+        "revoked": "Clé révoquée.",
+        "deleted": "Clé supprimée.",
+        "testOk": "Clé acceptée par le fournisseur ({{target}}).",
+        "testFailed": "Clé refusée (HTTP {{status}}) : {{error}}"
+      }
     }
   },
   "mails": {

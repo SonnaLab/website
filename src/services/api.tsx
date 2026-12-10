@@ -1098,6 +1098,17 @@ class ApiService {
   async adminLesankofaModels()            { return (await this.client.get('/api/v1/admin/lesankofa/models')).data; }
   async adminLesankofaModelStats()        { return (await this.client.get('/api/v1/admin/lesankofa/models/stats')).data; }
   async adminLesankofaModelToggle(id: string) { return (await this.client.post(`/api/v1/admin/lesankofa/models/${id}/toggle`)).data; }
+  // Modeles et cles des fournisseurs IA geres depuis l'admin (LesankofaModelsController).
+  // La cle saisie part dans le corps JSON, jamais dans l'URL ; elle n'est jamais relue.
+  async adminLesankofaModelCreate(body: Record<string, unknown>) { return (await this.client.post('/api/v1/admin/lesankofa/models', body)).data; }
+  async adminLesankofaModelUpdate(id: string, body: Record<string, unknown>) { return (await this.client.patch(`/api/v1/admin/lesankofa/models/${encodeURIComponent(id)}`, body)).data; }
+  async adminLesankofaModelDelete(id: string) { await this.client.delete(`/api/v1/admin/lesankofa/models/${encodeURIComponent(id)}`); }
+  async adminLesankofaModelProviders()    { return (await this.client.get('/api/v1/admin/lesankofa/model-providers')).data; }
+  async adminLesankofaKeys()              { return (await this.client.get('/api/v1/admin/lesankofa/model-keys')).data; }
+  async adminLesankofaKeyCreate(body: { provider: string; label: string; api_key: string }) { return (await this.client.post('/api/v1/admin/lesankofa/model-keys', body)).data; }
+  async adminLesankofaKeyTest(id: string)   { return (await this.client.post(`/api/v1/admin/lesankofa/model-keys/${encodeURIComponent(id)}/test`, null, { timeout: 60000 })).data; }
+  async adminLesankofaKeyRevoke(id: string) { return (await this.client.post(`/api/v1/admin/lesankofa/model-keys/${encodeURIComponent(id)}/revoke`)).data; }
+  async adminLesankofaKeyDelete(id: string) { await this.client.delete(`/api/v1/admin/lesankofa/model-keys/${encodeURIComponent(id)}`); }
   async adminLesankofaClients()           { return (await this.client.get('/api/v1/admin/lesankofa/clients')).data; }
   async adminLesankofaTasks()             { return (await this.client.get('/api/v1/admin/lesankofa/tasks')).data; }
   async adminLesankofaSchema()            { return (await this.client.get('/api/v1/admin/lesankofa/schema')).data; }

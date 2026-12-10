@@ -1,18 +1,11 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import { toast } from 'sonner';
 
 import { apiService } from '@/services/api';
-import { Modal } from '@/components/common/Modal';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/common/Tabs';
 import { PageHeader } from '@/components/private/common/PageHeader';
 import { StatCard, StatRow } from '@/components/private/common/StatRow';
-import { PaginationBar,
-  DataTable, DataTableAction, DataTableBody, DataTableEmpty, DataTableHead, DataTableRow, DataTableSearch, DataTableSelectionBar,
-  DataTableSelectTd, DataTableSelectTh, DataTableTd, DataTableTh, DataTableToolbar, exportRowsCsv, filterRows, useRowSelection,
-} from '@/components/common/DataTable';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 
@@ -20,10 +13,11 @@ import {
   DSV_TABS, DsvClientSelect, DsvStatRow, DsvTabPanel, isDsvTab, useDsvState,
 } from './lesankofa-dsv/LesankofaDsv';
 import { SchemaTab } from './lesankofa-dsv/SchemaTab';
+import { ModelsTab } from './lesankofa-models/ModelsTab';
+import { KeysTab } from './lesankofa-models/KeysTab';
 
 import {
   BrainIcon,
-  EyeIcon,
   PenLineIcon,
   RefreshCwIcon,
   ZapIcon,
@@ -35,10 +29,9 @@ import {
   XCircleIcon,
   ChevronDownIcon,
   TargetIcon,
-  MegaphoneIcon,
-  MegaphoneOffIcon,
   ClipboardListIcon,
   SearchIcon,
+  KeyIcon,
 } from '@icons';
 
 // ─────────────────────────────────────────────
@@ -59,21 +52,6 @@ interface LesankofaEvent {
 // ─────────────────────────────────────────────
 // Types
 // ─────────────────────────────────────────────
-
-interface AIModelRow {
-  id: number;
-  name: string;
-  provider: string;
-  model_identifier: string;
-  tier: string;
-  priority: number;
-  is_active: boolean;
-  is_available: boolean;
-  requests_today: number;
-  tokens_today: number;
-  quota_remaining: number | null;
-  max_tokens_per_request: number | null;
-}
 
 interface AIStatsRow {
   total_models: number;
@@ -105,8 +83,6 @@ function fmtDateShort(iso?: string | null) {
 // ─────────────────────────────────────────────
 // Overview Tab
 // ─────────────────────────────────────────────
-
-const MODEL_PER_PAGE = 10;
 
 // ─────────────────────────────────────────────
 // Overview Tab (KPIs only)
@@ -363,247 +339,6 @@ function RecentActivityCard() {
 }
 
 // ─────────────────────────────────────────────
-// Modèles Tab
-// ─────────────────────────────────────────────
-
-function ModelsTab() {
-  const { t: tc } = useTranslation('common');
-  const [q,             setQ]             = useState('');
-  const [models,        setModels]        = useState<AIModelRow[] | null>(null);
-  const [loading,       setLoading]       = useState(true);
-  const [error,         setError]         = useState<string | null>(null);
-  const [modelPage,     setModelPage]     = useState(1);
-  const [selectedModel, setSelectedModel] = useState<AIModelRow | null>(null);
-  const [togglingId,    setTogglingId]    = useState<string | null>(null);
-
-  const toggleModel = (id: string) => {
-    setTogglingId(id);
-    apiService.adminLesankofaModelToggle(id)
-      .then(() => load())
-      .catch(e => setError(e.message))
-      .finally(() => setTogglingId(null));
-  };
-
-  const load = () => {
-    setLoading(true);
-    setError(null);
-    apiService.adminLesankofaModels()
-      .then(m => setModels(m))
-      .catch(e => setError(e.message))
-      .finally(() => setLoading(false));
-  };
-
-  useEffect(() => { load(); }, []);
-
-  // Search first, then paginate what matches.
-  const filteredModels = useMemo(
-    () => (models ? filterRows(models, q, (m) => [m.name, m.model_identifier, m.provider, m.tier]) : null),
-    [models, q],
-  );
-  const pagedModels = useMemo(
-    () => filteredModels?.slice((modelPage - 1) * MODEL_PER_PAGE, modelPage * MODEL_PER_PAGE) ?? [],
-    [filteredModels, modelPage],
-  );
-  const totalPages  = filteredModels ? Math.max(1, Math.ceil(filteredModels.length / MODEL_PER_PAGE)) : 1;
-  const selection   = useRowSelection(pagedModels, (m) => String(m.id));
-
-  // Bulk (de)activation: the endpoint toggles, so only rows not yet in the target state are sent.
-  async function bulkSetActive(active: boolean) {
-    const targets = selection.selectedRows.filter((m) => m.is_active !== active);
-    const results = await Promise.allSettled(targets.map((m) => apiService.adminLesankofaModelToggle(String(m.id))));
-    if (results.some((r) => r.status === 'rejected')) toast.error(tc('table.bulkFailed'));
-    else toast.success(tc('table.bulkDone', { count: selection.count }));
-    selection.clear(); load();
-  }
-
-  function exportSelection() {
-    exportRowsCsv('lesankofa-modeles', [
-      ['Modèle', (m) => m.name],
-      ['Identifiant', (m) => m.model_identifier],
-      ['Provider', (m) => m.provider],
-      ['Tier', (m) => m.tier],
-      ['Statut', (m) => (m.is_available ? 'Disponible' : m.is_active ? 'Quota épuisé' : 'Inactif')],
-      ["Req. aujourd'hui", (m) => m.requests_today],
-      ['Tokens', (m) => m.tokens_today],
-      ['Quota restant', (m) => m.quota_remaining ?? ''],
-    ], selection.selectedRows);
-  }
-
-  return (
-    <div className="space-y-4">
-      <DataTableToolbar right={
-        <>
-          <span className="text-xs text-muted-foreground">
-            {models ? `${models.length} modèles` : ''}
-          </span>
-          <Button variant="outline" size="sm" onClick={load} disabled={loading}>
-            <RefreshCwIcon className={`size-4 mr-2 ${loading ? 'animate-spin' : ''}`} />
-            Actualiser
-          </Button>
-        </>
-      }>
-        <DataTableSearch value={q} onChange={(value) => { setQ(value); setModelPage(1); }} />
-      </DataTableToolbar>
-
-      {error && (
-        <p className="text-sm text-destructive bg-destructive/10 rounded-lg px-4 py-3">
-          Erreur : {error}
-        </p>
-      )}
-
-      <DataTableSelectionBar count={selection.count} onClear={selection.clear} onExport={exportSelection}>
-        <button type="button" className="adm-btn adm-btn--ghost adm-btn--sm" onClick={() => bulkSetActive(true)}>
-          <MegaphoneIcon size={13} /> Activer
-        </button>
-        <button type="button" className="adm-btn adm-btn--ghost adm-btn--sm" onClick={() => bulkSetActive(false)}>
-          <MegaphoneOffIcon size={13} /> Désactiver
-        </button>
-      </DataTableSelectionBar>
-
-      <DataTable>
-        <DataTableHead>
-          <DataTableRow>
-            <DataTableSelectTh checked={selection.allChecked} indeterminate={selection.someChecked} onChange={selection.toggleAll} ariaLabel={tc('table.selectAll')} />
-            <DataTableTh>Modèle</DataTableTh>
-            <DataTableTh>Provider</DataTableTh>
-            <DataTableTh>Tier</DataTableTh>
-            <DataTableTh>Statut</DataTableTh>
-            <DataTableTh>Req. aujourd'hui</DataTableTh>
-            <DataTableTh>Tokens</DataTableTh>
-            <DataTableTh>Quota restant</DataTableTh>
-            <DataTableTh>Actions</DataTableTh>
-          </DataTableRow>
-        </DataTableHead>
-        <DataTableBody>
-          {!models && !error && <DataTableEmpty label="Chargement…" />}
-          {filteredModels && filteredModels.length === 0 && (
-            <DataTableEmpty icon={<BrainIcon size={28} />} label={q ? tc('table.noResults', { query: q }) : 'Aucun modèle trouvé'} />
-          )}
-          {pagedModels.map(m => (
-            <DataTableRow key={m.id}>
-              <DataTableSelectTd checked={selection.isSelected(String(m.id))} onChange={(checked) => selection.toggle(String(m.id), checked)} ariaLabel={tc('table.selectRow')} />
-              <DataTableTd>
-                <div className="font-medium text-foreground">{m.name}</div>
-                <div className="text-xs text-muted-foreground">{m.model_identifier}</div>
-              </DataTableTd>
-              <DataTableTd>{m.provider}</DataTableTd>
-              <DataTableTd>
-                <Badge variant={m.tier === 'free' ? 'secondary' : 'default'}>{m.tier}</Badge>
-              </DataTableTd>
-              <DataTableTd>
-                {m.is_available
-                  ? <Badge variant="default">Disponible</Badge>
-                  : m.is_active
-                    ? <Badge variant="outline">Quota épuisé</Badge>
-                    : <Badge variant="destructive">Inactif</Badge>}
-              </DataTableTd>
-              <DataTableTd>{m.requests_today}</DataTableTd>
-              <DataTableTd>{fmtNum(m.tokens_today)}</DataTableTd>
-              <DataTableTd>{m.quota_remaining ?? '∞'}</DataTableTd>
-              <DataTableTd>
-                <div className="adm-table__actions">
-                  <DataTableAction icon={EyeIcon} label="Détails du modèle" onClick={() => setSelectedModel(m)} />
-                  {m.is_active
-                    ? <DataTableAction icon={MegaphoneIcon} label="Désactiver ce modèle" disabled={togglingId === String(m.id)} onClick={() => toggleModel(String(m.id))} />
-                    : <DataTableAction icon={MegaphoneOffIcon} label="Activer ce modèle" variant="success" disabled={togglingId === String(m.id)} onClick={() => toggleModel(String(m.id))} />}
-                </div>
-              </DataTableTd>
-            </DataTableRow>
-          ))}
-        </DataTableBody>
-      </DataTable>
-
-      <PaginationBar
-        page={modelPage}
-        pageCount={totalPages}
-        from={filteredModels?.length ? (modelPage - 1) * MODEL_PER_PAGE + 1 : undefined}
-        to={filteredModels ? Math.min(modelPage * MODEL_PER_PAGE, filteredModels.length) : undefined}
-        total={filteredModels?.length}
-        onChange={setModelPage}
-      />
-
-      {/* Recent activity */}
-      {models && models.length > 0 && (() => {
-        const active = models.filter(m => m.requests_today > 0).slice(0, 4);
-        if (active.length === 0) return null;
-        const maxReq = Math.max(...active.map(m => m.requests_today), 1);
-        return (
-          <div className="mt-6">
-            <h3 className="text-sm font-semibold text-foreground mb-3">Modèles récemment actifs</h3>
-            <div className="divide-y divide-border rounded-xl border border-border overflow-hidden">
-              {active.map(m => (
-                <div
-                  key={m.id}
-                  className="flex items-center gap-4 px-4 py-3 bg-background hover:bg-muted/40 cursor-pointer transition-colors"
-                  onClick={() => setSelectedModel(m)}
-                >
-                  <div className="flex-1 min-w-0">
-                    <p className="font-medium text-sm text-foreground truncate">{m.name}</p>
-                    <p className="text-xs text-muted-foreground">{m.provider}</p>
-                  </div>
-                  <div className="w-20 flex-shrink-0">
-                    <div className="h-1.5 rounded-full bg-muted overflow-hidden">
-                      <div
-                        className="h-full rounded-full bg-foreground/70"
-                        style={{ width: `${Math.round((m.requests_today / maxReq) * 100)}%` }}
-                      />
-                    </div>
-                  </div>
-                  <div className="text-right flex-shrink-0 w-16">
-                    <p className="text-sm font-bold text-foreground tabular-nums">{m.requests_today}</p>
-                    <p className="text-xs text-muted-foreground">req.</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        );
-      })()}
-
-      {/* Model detail modal */}
-      <Modal
-        open={!!selectedModel}
-        onClose={() => setSelectedModel(null)}
-        title={selectedModel?.name ?? ''}
-        subtitle={selectedModel ? <code className="text-xs">{selectedModel.model_identifier}</code> : undefined}
-        badge={selectedModel
-          ? (selectedModel.is_available
-              ? <span className="flex items-center gap-1"><CheckCircle2Icon size={9} /> Disponible</span>
-              : selectedModel.is_active
-                ? <span className="flex items-center gap-1"><AlertTriangleIcon size={9} /> Quota épuisé</span>
-                : <span className="flex items-center gap-1"><XCircleIcon size={9} /> Inactif</span>)
-          : undefined}
-        size="sm"
-      >
-        {selectedModel && (
-          <div className="grid grid-cols-2 gap-x-6 gap-y-3 text-sm">
-            <Field label="Provider"         value={selectedModel.provider} />
-            <Field label="Tier"             value={<Badge variant={selectedModel.tier === 'free' ? 'secondary' : 'default'}>{selectedModel.tier}</Badge>} />
-            <Field label="Priorité"         value={String(selectedModel.priority)} />
-            <Field label="Req. aujourd'hui" value={String(selectedModel.requests_today)} />
-            <Field label="Tokens / jour"    value={fmtNum(selectedModel.tokens_today)} />
-            <Field label="Quota restant"    value={selectedModel.quota_remaining != null ? String(selectedModel.quota_remaining) : '∞'} />
-            {selectedModel.max_tokens_per_request != null && (
-              <Field label="Max tokens/req" value={fmtNum(selectedModel.max_tokens_per_request)} />
-            )}
-          </div>
-        )}
-      </Modal>
-    </div>
-  );
-}
-
-// ─── Small reusable pieces for detail modals ─
-function Field({ label, value }: { label: string; value: React.ReactNode }) {
-  return (
-    <div className="flex flex-col gap-0.5">
-      <span className="text-xs text-muted-foreground">{label}</span>
-      <span className="text-sm font-medium text-foreground">{value}</span>
-    </div>
-  );
-}
-
-// ─────────────────────────────────────────────
 // KPI card helper
 // ─────────────────────────────────────────────
 
@@ -684,7 +419,7 @@ function GenerationControlToggle() {
 // Page root
 // ─────────────────────────────────────────────
 
-const VALID_TABS = ['overview', 'models', 'model', ...DSV_TABS] as const;
+const VALID_TABS = ['overview', 'models', 'keys', 'model', ...DSV_TABS] as const;
 type TabValue = typeof VALID_TABS[number];
 
 function readHashTab(): TabValue {
@@ -735,7 +470,8 @@ export default function AdminLesankofa() {
       <Tabs value={tab} onValueChange={handleTabChange}>
         <TabsList className="lsk-tabs">
           <TabsTrigger value="overview"       icon={<TrendingUpIcon   size={14} />}>Overview</TabsTrigger>
-          <TabsTrigger value="models"         icon={<BrainIcon        size={14} />}>Modèles</TabsTrigger>
+          <TabsTrigger value="models"         icon={<BrainIcon        size={14} />}>{t('lesankofa.tabs.models')}</TabsTrigger>
+          <TabsTrigger value="keys"           icon={<KeyIcon          size={14} />}>{t('lesankofa.tabs.keys')}</TabsTrigger>
           <TabsTrigger value="model"          icon={<LayersIcon       size={14} />}>Schéma</TabsTrigger>
           <TabsTrigger value="validation"     icon={<ClipboardListIcon size={14} />} count={dsvState.figures.inReview ?? undefined}>Validation</TabsTrigger>
           <TabsTrigger value="decisions"      icon={<TargetIcon       size={14} />}>Décisions</TabsTrigger>
@@ -749,6 +485,9 @@ export default function AdminLesankofa() {
         </TabsContent>
         <TabsContent value="models">
           <ModelsTab />
+        </TabsContent>
+        <TabsContent value="keys">
+          <KeysTab />
         </TabsContent>
         <TabsContent value="model">
           <SchemaTab />

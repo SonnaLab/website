@@ -65,6 +65,8 @@ export {
   Share2Icon,
   ShieldIcon,
   LockIcon,
+  KeyIcon,
+  BanIcon,
   CheckCircleIcon,
   TrafficConeIcon,
   HotelIcon,

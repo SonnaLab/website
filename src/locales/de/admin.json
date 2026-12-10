@@ -1013,6 +1013,152 @@
       "requests": "Anfragen heute",
       "tokens": "Tokens heute",
       "clients": "Aktive Kunden"
+    },
+    "tabs": {
+      "models": "Modelle",
+      "keys": "API-Schlüssel"
+    },
+    "models": {
+      "count_one": "{{count}} Modell",
+      "count_other": "{{count}} Modelle",
+      "refresh": "Aktualisieren",
+      "add": "Modell hinzufügen",
+      "empty": "Keine Modelle.",
+      "bulkActivate": "Aktivieren",
+      "bulkDeactivate": "Deaktivieren",
+      "columns": {
+        "model": "Modell",
+        "provider": "Anbieter",
+        "role": "Rolle",
+        "priority": "Priorität",
+        "status": "Status",
+        "requestsToday": "Anfragen heute",
+        "tokens": "Tokens",
+        "quotaRemaining": "Restkontingent",
+        "actions": "Aktionen"
+      },
+      "fields": {
+        "provider": "Anbieter",
+        "identifier": "Modellkennung",
+        "name": "Anzeigename",
+        "role": "Rolle",
+        "priority": "Priorität",
+        "tier": "Tarif",
+        "max_requests_per_minute": "Anfragen / Minute",
+        "max_requests_per_day": "Anfragen / Tag",
+        "max_tokens_per_request": "Max. Tokens / Anfrage",
+        "tpm_limit": "Tokens / Minute",
+        "tpd_limit": "Tokens / Tag"
+      },
+      "roles": {
+        "primary": "Primär (Redaktion)",
+        "fallback": "Ausweichmodell"
+      },
+      "tiers": {
+        "free": "Kostenlos",
+        "paid": "Kostenpflichtig",
+        "trial": "Test"
+      },
+      "status": {
+        "available": "Verfügbar",
+        "quotaExhausted": "Kontingent erschöpft",
+        "inactive": "Inaktiv",
+        "noKey": "Kein Schlüssel"
+      },
+      "actions": {
+        "details": "Modelldetails",
+        "edit": "Modell bearbeiten",
+        "activate": "Dieses Modell aktivieren",
+        "deactivate": "Dieses Modell deaktivieren",
+        "delete": "Dieses Modell löschen",
+        "deleteDisabled": "Deaktiviere das Modell, bevor du es löschst"
+      },
+      "detail": {
+        "lastRequest": "Letzte Anfrage",
+        "refused": "Letzte Zugriffsverweigerung",
+        "key": "API-Schlüssel",
+        "keyPresent": "Eingerichtet"
+      },
+      "form": {
+        "createEyebrow": "Neues Modell",
+        "editEyebrow": "Modell bearbeiten",
+        "createTitle": "Modell hinzufügen",
+        "createSubtitle": "Router und Kapazitätsmonitor berücksichtigen es ab dem nächsten Aufruf, ohne neues Deployment.",
+        "namePlaceholder": "z. B. Claude Opus 5",
+        "submitCreate": "Modell hinzufügen",
+        "roleHint": "Ein Ausweichmodell wird nur genutzt, wenn kein primäres Modell antworten kann. Bei gleicher Rolle kommt die höchste Priorität zuerst.",
+        "noLimit": "Kein Limit",
+        "limitsHint": "Leeres Feld = kein Limit. Die Limits speisen den Kapazitätsmonitor; ein Modell ohne Tageskontingent zählt als 1.000 Anfragen pro Tag.",
+        "activateNow": "Modell direkt nach dem Hinzufügen aktivieren",
+        "created": "Modell hinzugefügt.",
+        "updated": "Modell gespeichert."
+      },
+      "confirmDelete": {
+        "title": "„{{name}}“ löschen?",
+        "message": "Das Modell und sein Nutzungsverlauf werden endgültig gelöscht."
+      },
+      "toast": {
+        "activated": "{{name}} aktiviert.",
+        "deactivated": "{{name}} deaktiviert.",
+        "deleted": "{{name}} gelöscht."
+      }
+    },
+    "keys": {
+      "add": "Schlüssel hinzufügen",
+      "addFor": "{{provider}}-Schlüssel hinzufügen",
+      "intro": "Lesankofa verschlüsselt die Schlüssel und zeigt sie nach dem Hinzufügen nie wieder an: Sichtbar bleiben nur die letzten 4 Zeichen. Schlüssel aus der Datenbank werden vor denen der Serverumgebung verwendet.",
+      "vaultMissing": "Der Hauptschlüssel für die Verschlüsselung (AI_KEYS_ENCRYPTION_KEY) fehlt auf dem Lesankofa-Server: Du kannst keinen Schlüssel hinzufügen.",
+      "activeCount_one": "{{count}} aktiv",
+      "activeCount_other": "{{count}} aktiv",
+      "empty": "Keine Schlüssel für diesen Anbieter.",
+      "envLabel": "Serverumgebung (nur lesen)",
+      "addedOn": "Hinzugefügt am {{date}} von {{by}}",
+      "columns": {
+        "label": "Bezeichnung",
+        "key": "Schlüssel",
+        "status": "Status",
+        "lastUsed": "Zuletzt genutzt",
+        "lastTest": "Letzter Test",
+        "lastError": "Letzter Fehler",
+        "actions": "Aktionen"
+      },
+      "status": {
+        "active": "Aktiv",
+        "readOnly": "Nur lesen",
+        "revokedOn": "Widerrufen am {{date}}",
+        "testOk": "OK",
+        "testFailed": "Fehlgeschlagen"
+      },
+      "actions": {
+        "test": "Schlüssel testen",
+        "revoke": "Widerrufen",
+        "delete": "Endgültig löschen"
+      },
+      "confirmRevoke": {
+        "title": "Schlüssel „{{label}}“ widerrufen?",
+        "message": "Er wird nie wieder verwendet. Er bleibt widerrufen in der Liste, bis du ihn löschst."
+      },
+      "confirmDelete": {
+        "title": "Schlüssel „{{label}}“ löschen?",
+        "message": "Der widerrufene Schlüssel wird endgültig aus der Datenbank entfernt."
+      },
+      "form": {
+        "eyebrow": "Neuer Schlüssel",
+        "title": "API-Schlüssel hinzufügen",
+        "subtitle": "Er wird verschlüsselt und nie wieder angezeigt.",
+        "label": "Bezeichnung",
+        "labelPlaceholder": "z. B. Anthropic Console — SonnaLab-Konto",
+        "key": "API-Schlüssel",
+        "keyHint": "Füge den Schlüssel aus der Konsole des Anbieters ein. Nach dem Hinzufügen bleiben nur seine letzten 4 Zeichen sichtbar.",
+        "submit": "Schlüssel hinzufügen"
+      },
+      "toast": {
+        "created": "Schlüssel hinzugefügt.",
+        "revoked": "Schlüssel widerrufen.",
+        "deleted": "Schlüssel gelöscht.",
+        "testOk": "Schlüssel vom Anbieter akzeptiert ({{target}}).",
+        "testFailed": "Schlüssel abgelehnt (HTTP {{status}}): {{error}}"
+      }
     }
   },
   "mails": {

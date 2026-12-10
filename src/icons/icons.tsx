@@ -734,3 +734,23 @@ export function LanguagesIcon(p: IconProps) {
     </svg>
   );
 }
+
+/* Clé — clés API des fournisseurs IA, admin Lesankofa (lucide KeyRound). */
+export function KeyIcon(p: IconProps) {
+  return (
+    <svg {...svgProps(p)}>
+      <path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" />
+      <circle cx="16.5" cy="7.5" r=".5" fill="currentColor" />
+    </svg>
+  );
+}
+
+/* Interdit — révoquer une clé API (lucide Ban). */
+export function BanIcon(p: IconProps) {
+  return (
+    <svg {...svgProps(p)}>
+      <circle cx="12" cy="12" r="10" />
+      <path d="m4.9 4.9 14.2 14.2" />
+    </svg>
+  );
+}

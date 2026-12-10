@@ -1013,6 +1013,152 @@
       "requests": "Requests today",
       "tokens": "Tokens today",
       "clients": "Active clients"
+    },
+    "tabs": {
+      "models": "Models",
+      "keys": "API keys"
+    },
+    "models": {
+      "count_one": "{{count}} model",
+      "count_other": "{{count}} models",
+      "refresh": "Refresh",
+      "add": "Add a model",
+      "empty": "No models.",
+      "bulkActivate": "Activate",
+      "bulkDeactivate": "Deactivate",
+      "columns": {
+        "model": "Model",
+        "provider": "Provider",
+        "role": "Role",
+        "priority": "Priority",
+        "status": "Status",
+        "requestsToday": "Requests today",
+        "tokens": "Tokens",
+        "quotaRemaining": "Quota left",
+        "actions": "Actions"
+      },
+      "fields": {
+        "provider": "Provider",
+        "identifier": "Model identifier",
+        "name": "Display name",
+        "role": "Role",
+        "priority": "Priority",
+        "tier": "Plan",
+        "max_requests_per_minute": "Requests / minute",
+        "max_requests_per_day": "Requests / day",
+        "max_tokens_per_request": "Max tokens / request",
+        "tpm_limit": "Tokens / minute",
+        "tpd_limit": "Tokens / day"
+      },
+      "roles": {
+        "primary": "Primary (writing)",
+        "fallback": "Fallback"
+      },
+      "tiers": {
+        "free": "Free",
+        "paid": "Paid",
+        "trial": "Trial"
+      },
+      "status": {
+        "available": "Available",
+        "quotaExhausted": "Quota exhausted",
+        "inactive": "Inactive",
+        "noKey": "No key"
+      },
+      "actions": {
+        "details": "Model details",
+        "edit": "Edit model",
+        "activate": "Activate this model",
+        "deactivate": "Deactivate this model",
+        "delete": "Delete this model",
+        "deleteDisabled": "Deactivate the model before deleting it"
+      },
+      "detail": {
+        "lastRequest": "Last request",
+        "refused": "Last access refusal",
+        "key": "API key",
+        "keyPresent": "Configured"
+      },
+      "form": {
+        "createEyebrow": "New model",
+        "editEyebrow": "Edit model",
+        "createTitle": "Add a model",
+        "createSubtitle": "The router and the capacity monitor pick it up on the next call, with no redeploy.",
+        "namePlaceholder": "E.g. Claude Opus 5",
+        "submitCreate": "Add the model",
+        "roleHint": "A fallback model is only used when no primary model can answer. Within the same role, the highest priority goes first.",
+        "noLimit": "No limit",
+        "limitsHint": "Empty field = no limit. Limits feed the capacity monitor; a model without a daily quota counts as 1,000 requests a day.",
+        "activateNow": "Activate the model as soon as it is added",
+        "created": "Model added.",
+        "updated": "Model saved."
+      },
+      "confirmDelete": {
+        "title": "Delete “{{name}}”?",
+        "message": "The model and its usage history will be permanently deleted."
+      },
+      "toast": {
+        "activated": "{{name}} activated.",
+        "deactivated": "{{name}} deactivated.",
+        "deleted": "{{name}} deleted."
+      }
+    },
+    "keys": {
+      "add": "Add a key",
+      "addFor": "Add a {{provider}} key",
+      "intro": "Keys are encrypted by Lesankofa and never shown again once added: only their last 4 characters stay visible. Database keys are used before the server environment keys.",
+      "vaultMissing": "The encryption master key (AI_KEYS_ENCRYPTION_KEY) is missing on the Lesankofa server: no key can be added.",
+      "activeCount_one": "{{count}} active",
+      "activeCount_other": "{{count}} active",
+      "empty": "No keys for this provider.",
+      "envLabel": "Server environment (read-only)",
+      "addedOn": "Added on {{date}} by {{by}}",
+      "columns": {
+        "label": "Label",
+        "key": "Key",
+        "status": "Status",
+        "lastUsed": "Last used",
+        "lastTest": "Last test",
+        "lastError": "Last error",
+        "actions": "Actions"
+      },
+      "status": {
+        "active": "Active",
+        "readOnly": "Read-only",
+        "revokedOn": "Revoked on {{date}}",
+        "testOk": "OK",
+        "testFailed": "Failed"
+      },
+      "actions": {
+        "test": "Test the key",
+        "revoke": "Revoke",
+        "delete": "Delete permanently"
+      },
+      "confirmRevoke": {
+        "title": "Revoke the key “{{label}}”?",
+        "message": "It will never be used again. It stays listed, revoked, until it is deleted."
+      },
+      "confirmDelete": {
+        "title": "Delete the key “{{label}}”?",
+        "message": "The revoked key will be permanently erased from the database."
+      },
+      "form": {
+        "eyebrow": "New key",
+        "title": "Add an API key",
+        "subtitle": "It will be encrypted and never shown again.",
+        "label": "Label",
+        "labelPlaceholder": "E.g. Anthropic Console — SonnaLab account",
+        "key": "API key",
+        "keyHint": "Paste the key from the provider’s console. Once added, only its last 4 characters stay visible.",
+        "submit": "Add the key"
+      },
+      "toast": {
+        "created": "Key added.",
+        "revoked": "Key revoked.",
+        "deleted": "Key deleted.",
+        "testOk": "Key accepted by the provider ({{target}}).",
+        "testFailed": "Key refused (HTTP {{status}}): {{error}}"
+      }
     }
   },
   "mails": {
