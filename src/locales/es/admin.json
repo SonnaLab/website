@@ -1127,7 +1127,9 @@
         "readOnly": "Solo lectura",
         "revokedOn": "Revocada el {{date}}",
         "testOk": "OK",
-        "testFailed": "Fallo"
+        "testFailed": "Fallo",
+        "retired": "Rechazada por el proveedor",
+        "retiredHint": "Ya no se usa tras un rechazo definitivo del proveedor (402 crédito agotado, 401). Tras recargar el crédito, «Probar la clave» la vuelve a poner en servicio."
       },
       "actions": {
         "test": "Probar la clave",
@@ -1157,7 +1159,8 @@
         "revoked": "Clave revocada.",
         "deleted": "Clave eliminada.",
         "testOk": "Clave aceptada por el proveedor ({{target}}).",
-        "testFailed": "Clave rechazada (HTTP {{status}}): {{error}}"
+        "testFailed": "Clave rechazada (HTTP {{status}}): {{error}}",
+        "reinstated": "Clave aceptada y de nuevo en servicio ({{target}})."
       }
     }
   },

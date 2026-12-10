@@ -1127,7 +1127,9 @@
         "readOnly": "Nur lesen",
         "revokedOn": "Widerrufen am {{date}}",
         "testOk": "OK",
-        "testFailed": "Fehlgeschlagen"
+        "testFailed": "Fehlgeschlagen",
+        "retired": "Vom Anbieter abgelehnt",
+        "retiredHint": "Nach einer endgültigen Ablehnung durch den Anbieter (402 Guthaben aufgebraucht, 401) nicht mehr verwendet. Lade dein Guthaben auf und klicke dann auf „Schlüssel testen“, um ihn wieder zu aktivieren."
       },
       "actions": {
         "test": "Schlüssel testen",
@@ -1157,7 +1159,8 @@
         "revoked": "Schlüssel widerrufen.",
         "deleted": "Schlüssel gelöscht.",
         "testOk": "Schlüssel vom Anbieter akzeptiert ({{target}}).",
-        "testFailed": "Schlüssel abgelehnt (HTTP {{status}}): {{error}}"
+        "testFailed": "Schlüssel abgelehnt (HTTP {{status}}): {{error}}",
+        "reinstated": "Schlüssel akzeptiert und wieder aktiv ({{target}})."
       }
     }
   },

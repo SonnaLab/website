@@ -64,7 +64,7 @@ export function KeysTab() {
     setBusyId(row.id);
     try {
       const result: KeyTestResult = await apiService.adminLesankofaKeyTest(row.id);
-      if (result.ok) toast.success(t('lesankofa.keys.toast.testOk', { target: result.checked_with }));
+      if (result.ok) toast.success(t(result.reinstated ? 'lesankofa.keys.toast.reinstated' : 'lesankofa.keys.toast.testOk', { target: result.checked_with }));
       else toast.error(t('lesankofa.keys.toast.testFailed', { status: result.status ?? '—', error: result.error ?? '' }));
       load();
     } catch (e) {
@@ -124,7 +124,7 @@ export function KeysTab() {
               <KeyIcon size={15} className="text-primary" />
               <h3 className="text-sm font-semibold text-foreground">{provider.label}</h3>
               <span className="text-[11px] font-medium text-muted-foreground bg-muted rounded-full px-2 py-0.5">
-                {t('lesankofa.keys.activeCount', { count: rows.filter((r) => r.status === 'active').length })}
+                {t('lesankofa.keys.activeCount', { count: rows.filter((r) => r.status === 'active' && !r.retired).length })}
               </span>
             </div>
             <button type="button" className="adm-btn adm-btn--ghost adm-btn--sm" disabled={!vaultReady} onClick={() => setFormProvider(provider.id)}>
@@ -166,6 +166,8 @@ export function KeysTab() {
                   <DataTableTd>
                     {row.status === 'revoked'
                       ? <StatusBadge label={t('lesankofa.keys.status.revokedOn', { date: fmtDate(row.revoked_at) })} variant="muted" />
+                      : row.retired
+                      ? <span title={t('lesankofa.keys.status.retiredHint')}><StatusBadge label={t('lesankofa.keys.status.retired')} variant="danger" /></span>
                       : <StatusBadge label={t(row.read_only ? 'lesankofa.keys.status.readOnly' : 'lesankofa.keys.status.active')} variant={row.read_only ? 'info' : 'success'} />}
                   </DataTableTd>
                   <DataTableTd>{row.source === 'env' ? '—' : fmtDate(row.last_used_at)}</DataTableTd>

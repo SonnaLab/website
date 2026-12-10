@@ -49,6 +49,8 @@ export interface ProviderKeyRow {
   read_only: boolean;
   masked: string;
   status: 'active' | 'revoked';
+  /** Refused for good by the provider (402, 401): skipped until a successful test. */
+  retired?: boolean;
   created_by?: string | null;
   created_at?: string | null;
   revoked_at?: string | null;
@@ -71,6 +73,7 @@ export interface KeyTestResult {
   status: number | null;
   error: string | null;
   checked_with: string;
+  reinstated?: boolean;
 }
 
 /** API error text (`{ error }` from the Rails proxy), else the fallback label. */

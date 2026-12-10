@@ -1127,7 +1127,9 @@
         "readOnly": "Sola lettura",
         "revokedOn": "Revocata il {{date}}",
         "testOk": "OK",
-        "testFailed": "Fallito"
+        "testFailed": "Fallito",
+        "retired": "Rifiutata dal fornitore",
+        "retiredHint": "Non più usata dopo un rifiuto definitivo del fornitore (402 credito esaurito, 401). Dopo aver ricaricato il credito, «Testa la chiave» la rimette in servizio."
       },
       "actions": {
         "test": "Testa la chiave",
@@ -1157,7 +1159,8 @@
         "revoked": "Chiave revocata.",
         "deleted": "Chiave eliminata.",
         "testOk": "Chiave accettata dal fornitore ({{target}}).",
-        "testFailed": "Chiave rifiutata (HTTP {{status}}): {{error}}"
+        "testFailed": "Chiave rifiutata (HTTP {{status}}): {{error}}",
+        "reinstated": "Chiave accettata e di nuovo in servizio ({{target}})."
       }
     }
   },

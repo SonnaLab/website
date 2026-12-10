@@ -1127,7 +1127,9 @@
         "readOnly": "Read-only",
         "revokedOn": "Revoked on {{date}}",
         "testOk": "OK",
-        "testFailed": "Failed"
+        "testFailed": "Failed",
+        "retired": "Refused by the provider",
+        "retiredHint": "No longer used after a final refusal from the provider (402 credit exhausted, 401). Once the credit is topped up, “Test the key” puts it back in service."
       },
       "actions": {
         "test": "Test the key",
@@ -1157,7 +1159,8 @@
         "revoked": "Key revoked.",
         "deleted": "Key deleted.",
         "testOk": "Key accepted by the provider ({{target}}).",
-        "testFailed": "Key refused (HTTP {{status}}): {{error}}"
+        "testFailed": "Key refused (HTTP {{status}}): {{error}}",
+        "reinstated": "Key accepted and back in service ({{target}})."
       }
     }
   },

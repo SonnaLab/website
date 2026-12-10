@@ -1127,7 +1127,9 @@
         "readOnly": "Lecture seule",
         "revokedOn": "Révoquée le {{date}}",
         "testOk": "OK",
-        "testFailed": "Échec"
+        "testFailed": "Échec",
+        "retired": "Refusée par le fournisseur",
+        "retiredHint": "Plus utilisée après un refus définitif du fournisseur (402 crédit épuisé, 401). Après recharge du crédit, « Tester la clé » la remet en service."
       },
       "actions": {
         "test": "Tester la clé",
@@ -1157,7 +1159,8 @@
         "revoked": "Clé révoquée.",
         "deleted": "Clé supprimée.",
         "testOk": "Clé acceptée par le fournisseur ({{target}}).",
-        "testFailed": "Clé refusée (HTTP {{status}}) : {{error}}"
+        "testFailed": "Clé refusée (HTTP {{status}}) : {{error}}",
+        "reinstated": "Clé acceptée et remise en service ({{target}})."
       }
     }
   },
