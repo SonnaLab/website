@@ -97,6 +97,71 @@ const FEED_ITEMS = 50;
 const LLMS_ARTICLES_PER_LOCALE = 30;
 const LEGACY_SLUG_BUG_FIXED_AT = '2026-07-28'; // voir les redirections legacy dans run()
 
+// URL mortes (Search Console, logs nginx, anciens envois Lesankofa) : 301
+// vers la page vivante la plus proche, versionnees dans scripts/dead-urls.tsv
+// (chantier du 2026-12-10, detail dans plans/2026-12-10-url-mortes.csv). Les
+// 410 vivent a part, dans docker/nginx/sonnalab-gone.map.
+const DEAD_URLS_FILE = join(__dirname, 'dead-urls.tsv');
+
+function readDeadUrls() {
+  if (!existsSync(DEAD_URLS_FILE)) return [];
+  return readFileSync(DEAD_URLS_FILE, 'utf-8')
+    .split('\n')
+    .filter(line => line.trim() && !line.startsWith('#'))
+    .map(line => {
+      const [path, target, locale] = line.split('\t').map(v => (v ?? '').trim());
+      return { path: path.replace(/\/+$/, '') || '/', target, locale: locale || DEFAULT_LOCALE };
+    })
+    .filter(entry => entry.path.startsWith('/') && entry.target.startsWith('/'));
+}
+
+function blogIndexPath(locale) {
+  return locale === DEFAULT_LOCALE ? '/blog' : `/${locale}/blog`;
+}
+
+// Entree de map nginx, chaine entre guillemets : certains anciens slugs
+// portent ' ( , : ¿ (titres bruts de l'ancien bug, voir plus bas).
+function mapLine(from, to) {
+  return `"${from}" "${to}";`;
+}
+
+// Lignes de map pour les URL mortes. Une page recreee a son slug (Lesankofa,
+// scripts.dsv_restore_pages) est un article vivant : son entree saute d'elle-
+// meme, la 301 provisoire disparait a la publication. La cible suit les talons
+// (fusions, renommages) et les autres URL mortes jusqu'a une page vivante ;
+// introuvable, elle retombe sur l'index du blog de la langue. Sans la liste
+// complete des articles (une langue en echec), les cibles restent telles quelles.
+function deadUrlLines(entries, { liveSlugs, stubTargets, complete, taken }) {
+  const byPath = new Map(entries.map(entry => [entry.path, entry]));
+  const resolve = (target, locale, seen = new Set()) => {
+    if (!complete || seen.has(target)) return complete ? blogIndexPath(locale) : target;
+    seen.add(target);
+    const match = target.match(/^\/blog\/([^/]+)$/);
+    if (!match) return target;
+    const slug = match[1];
+    if (liveSlugs.has(slug)) return target;
+    if (stubTargets.has(slug)) return resolve(`/blog/${stubTargets.get(slug)}`, locale, seen);
+    if (byPath.has(target)) return resolve(byPath.get(target).target, locale, seen);
+    return blogIndexPath(locale);
+  };
+  const lines = [];
+  let recreated = 0;
+  for (const entry of entries) {
+    const slug = entry.path.match(/^\/blog\/([^/]+)$/)?.[1];
+    if (slug && (liveSlugs.has(slug) || stubTargets.has(slug))) {
+      if (liveSlugs.has(slug)) recreated++;
+      continue;
+    }
+    const target = resolve(entry.target, entry.locale);
+    for (const from of entry.path === '/' ? [] : [entry.path, `${entry.path}/`]) {
+      if (taken.has(from) || from === target) continue;
+      taken.add(from);
+      lines.push(mapLine(from, target));
+    }
+  }
+  return { lines, recreated };
+}
+
 // Liste publique d'une langue, au format exact que consomme le front
 // (/api/v1/blog/posts : articles live uniquement, sans les stubs de
 // redirection). `firstPage` est la reponse brute de la page 1 telle que
@@ -743,6 +808,8 @@ async function run() {
   let failures = 0;
   const redirectMap = [];
   const realSlugs = new Set();
+  const liveSlugs = new Set(); // vrais articles publies (hors talons de redirection)
+  const stubTargets = new Map(); // slug d'un talon -> slug cible
   const legacyEntries = []; // computed after the main loop, once realSlugs is complete
   const listings = new Map(); // locale -> { firstPage, posts } (liste publique, voir fetchListing)
 
@@ -772,6 +839,8 @@ async function run() {
     for (const article of articles) {
       if (!article.slug) continue;
       realSlugs.add(article.slug);
+      if (article.redirected_to_slug) stubTargets.set(article.slug, article.redirected_to_slug);
+      else liveSlugs.add(article.slug);
       const targetDir = join(BUILD_DIR, 'blog', article.slug);
       await mkdir(targetDir, { recursive: true });
 
@@ -911,6 +980,11 @@ async function run() {
     await writeFile(join(BUILD_DIR, 'llms.txt'), buildLlmsTxt(listings), 'utf-8');
   }
   warn(`Wrote ${listings.size} RSS feeds${listings.size === LOCALES.length ? ' + llms.txt' : ' (llms.txt skipped: incomplete listings)'}`);
+
+  const taken = new Set(redirectMap.map(line => line.split(/\s+/)[0].replace(/"/g, '')));
+  const dead = deadUrlLines(readDeadUrls(), { liveSlugs, stubTargets, complete: failures === 0, taken });
+  redirectMap.push(...dead.lines);
+  warn(`Dead URLs: ${dead.lines.length} map entries, ${dead.recreated} recreated page(s) no longer redirected`);
 
   const mapPath = join(BUILD_DIR, 'blog-redirects.map');
   await writeFile(

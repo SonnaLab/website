@@ -1,0 +1,11 @@
+# URL mortes sans equivalent (slugs malformes, fragments, pages hors sujet) : 410 Gone,
+# noindex (chantier du 2026-12-10, detail dans plans/2026-12-10-url-mortes.csv).
+# Inclus par la conf nginx du site (map $uri) depuis la copie du depot sur le VPS.
+"/blog/lien-hypothétique" 1;
+"/blog/lien-hypothétique/" 1;
+"/blog/link-immaginario" 1;
+"/blog/link-immaginario/" 1;
+"/blog/the-3-best-ai-tools-to-repurpose-podcast-episodes-into-blog-posts,-social-clips,-and-newsletters-(2024-comparison)" 1;
+"/blog/the-3-best-ai-tools-to-repurpose-podcast-episodes-into-blog-posts,-social-clips,-and-newsletters-(2024-comparison)/" 1;
+"/checklist-cumplimiento-tributario-2026" 1;
+"/checklist-cumplimiento-tributario-2026/" 1;
