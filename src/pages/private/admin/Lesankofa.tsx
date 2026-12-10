@@ -6,7 +6,6 @@ import { apiService } from '@/services/api';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/common/Tabs';
 import { PageHeader } from '@/components/private/common/PageHeader';
 import { StatCard, StatRow } from '@/components/private/common/StatRow';
-import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 
 import {
@@ -25,7 +24,6 @@ import {
   UsersIcon,
   TrendingUpIcon,
   CheckCircle2Icon,
-  AlertTriangleIcon,
   XCircleIcon,
   ChevronDownIcon,
   TargetIcon,
@@ -347,75 +345,6 @@ function fmtNum(n: number) {
 }
 
 // ─────────────────────────────────────────────
-// Generation control (kill switch — incident 2026-07-29, 1000+ emails NoCapacity)
-// ─────────────────────────────────────────────
-
-interface GenerationControlState {
-  is_paused: boolean;
-  paused_at: string | null;
-  paused_reason: string | null;
-  resumed_at: string | null;
-  updated_by: string | null;
-  updated_at: string | null;
-}
-
-function GenerationControlToggle() {
-  const [state,   setState]   = useState<GenerationControlState | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [busy,    setBusy]    = useState(false);
-  const [error,   setError]   = useState<string | null>(null);
-
-  const load = () => {
-    setLoading(true);
-    apiService.adminLesankofaGenerationControl()
-      .then(setState)
-      .catch(e => setError(e.message))
-      .finally(() => setLoading(false));
-  };
-
-  useEffect(() => { load(); }, []);
-
-  const toggle = async () => {
-    if (!state) return;
-    setBusy(true);
-    setError(null);
-    try {
-      if (state.is_paused) {
-        await apiService.adminLesankofaGenerationResume();
-      } else {
-        const reason = window.prompt('Raison de la pause manuelle (optionnel) :', 'Pause manuelle (admin)') ?? undefined;
-        await apiService.adminLesankofaGenerationPause(reason);
-      }
-      load();
-    } catch (e) {
-      setError((e as Error).message);
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  const isPaused = state?.is_paused ?? false;
-
-  return (
-    <div className="admin-news__header-toggle">
-      <Button
-        variant={isPaused ? 'default' : 'outline'}
-        size="sm"
-        onClick={toggle}
-        disabled={loading || busy || !state}
-        title={isPaused ? (state?.paused_reason ?? 'Génération en pause') : 'Génération active'}
-      >
-        {isPaused
-          ? <AlertTriangleIcon size={14} />
-          : <ZapIcon size={14} />}
-        {busy ? 'Mise à jour…' : isPaused ? 'Génération en pause — reprendre' : 'Génération active — mettre en pause'}
-      </Button>
-      {error && <p className="admin-news__header-toggle-error">Erreur : {error}</p>}
-    </div>
-  );
-}
-
-// ─────────────────────────────────────────────
 // Page root
 // ─────────────────────────────────────────────
 
@@ -453,7 +382,6 @@ export default function AdminLesankofa() {
         actions={(
           <div className="flex flex-wrap items-center gap-2">
             {onDsvTab && <DsvClientSelect state={dsvState} />}
-            <GenerationControlToggle />
           </div>
         )}
       />
