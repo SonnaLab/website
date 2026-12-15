@@ -40,6 +40,19 @@ export default function PrivacyPolicy() {
       {/* Data Protection */}
       <LegalSection title={privacy.dataProtection.title}>
         <p>{privacy.dataProtection.content}</p>
+        {/* Invisible Cloudflare Turnstile check (AnalyticsService.runChallenge):
+            the link to Cloudflare's addendum is required in invisible mode. */}
+        <p>
+          {privacy.dataProtection.turnstile}{' '}
+          <a
+            href="https://www.cloudflare.com/turnstile-privacy-policy/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-blue-600 hover:text-blue-800 underline"
+          >
+            {privacy.dataProtection.turnstileLink}
+          </a>
+        </p>
       </LegalSection>
 
       {/* Rights */}

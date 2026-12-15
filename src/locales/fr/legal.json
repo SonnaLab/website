@@ -1,7 +1,7 @@
 {
   "privacy": {
     "title": "Politique de Confidentialité",
-    "lastUpdate": "Dernière mise à jour : 5 novembre 2025",
+    "lastUpdate": "Dernière mise à jour : 15 décembre 2026",
     "sections": {
       "intro": {
         "title": "Introduction",
@@ -29,7 +29,9 @@
       },
       "dataProtection": {
         "title": "3. Protection des Données",
-        "content": "Nous mettons en œuvre des mesures de sécurité techniques et organisationnelles pour protéger vos données contre tout accès non autorisé, modification, divulgation ou destruction."
+        "content": "Nous mettons en œuvre des mesures de sécurité techniques et organisationnelles pour protéger vos données contre tout accès non autorisé, modification, divulgation ou destruction.",
+        "turnstile": "Pour distinguer les visiteurs des robots, une vérification invisible Cloudflare Turnstile (Cloudflare, Inc.) est lancée une fois par visite : votre navigateur échange avec Cloudflare des informations techniques (adresse IP, caractéristiques du navigateur), sans cookie publicitaire, qui ne servent qu'à cette vérification. Elle n'est pas lancée si vous refusez les cookies analytiques.",
+        "turnstileLink": "Turnstile Privacy Addendum de Cloudflare (conditions de traitement des données de cette vérification)"
       },
       "rights": {
         "title": "4. Vos Droits (RGPD)",

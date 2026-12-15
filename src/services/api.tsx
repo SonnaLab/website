@@ -903,7 +903,7 @@ class ApiService {
   async analyticsVisitors(_site: string, params?: { page?: number; per_page?: number }) {
     return (await this.client.get('/api/v1/admin/cookies/visitors', { params })).data;
   }
-  async analyticsSessions(_site: string, params?: { page?: number; per_page?: number; active_only?: boolean; visitor_id?: string }) {
+  async analyticsSessions(_site: string, params?: { page?: number; per_page?: number; active_only?: boolean; visitor_id?: string; challenge?: 'passed' | 'failed' | 'none' }) {
     return (await this.client.get('/api/v1/admin/cookies/sessions', { params })).data;
   }
   async analyticsVisitorPages(_site: string, visitorId: string, params?: { limit?: number }) {
@@ -1036,6 +1036,11 @@ class ApiService {
     } catch (error) {
       throw error;
     }
+  }
+
+  /** Cloudflare Turnstile result of the visit (always 204, nothing to read). */
+  async sendAnalyticsChallenge(sessionId: string, body: { token: string } | { error: string }) {
+    await this.client.post(`/api/v1/analytics/sessions/${encodeURIComponent(sessionId)}/challenge`, body);
   }
 
   // ==================== New Project ====================

@@ -299,7 +299,15 @@
     "noData": "Keine Daten.",
     "loadError": "Ladefehler.",
     "viewDetails": "Details",
-    "heading": "Verwaltung der Cookies"
+    "heading": "Verwaltung der Cookies",
+    "challenge": {
+      "label": "Prüfung",
+      "all": "Alle Prüfungen",
+      "passed": "Mensch",
+      "failed": "Bot",
+      "none": "Nicht geprüft",
+      "checkedAt": "Geprüft am"
+    }
   },
   "ouou": {
     "title": "OUOU — KI-Assistent",

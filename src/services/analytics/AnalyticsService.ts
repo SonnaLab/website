@@ -11,6 +11,44 @@ const COOKIE_VERSION = '1.0.0';
 const BATCH_SIZE = 10;
 const BATCH_INTERVAL = 5000; // 5 seconds
 
+/* ─────────────────────────────────────────────────────────
+   VÉRIFICATION CLOUDFLARE TURNSTILE (invisible, une fois par visite)
+   Tant que la session n'a pas de verdict, l'API renvoie la clé publique
+   (challenge_site_key) avec la réponse des événements. Le jeton (ou le code
+   d'erreur du widget) part à l'API, qui le fait valider par Cloudflare :
+   réussite = vrai navigateur conduit par une personne, échec = robot. Aucune
+   réponse n'est renvoyée au navigateur. Widget « Invisible » : rien ne
+   s'affiche. Jamais pour l'équipe ni pour qui a refusé la mesure d'audience
+   (annoncé dans la politique de confidentialité).
+───────────────────────────────────────────────────────── */
+const TURNSTILE_SRC = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+const CHALLENGE_STORAGE_KEY = 'analytics_challenge';
+const SAFE_CDATA = /^[A-Za-z0-9_-]{1,255}$/;
+
+interface TurnstileApi {
+  render(el: HTMLElement, options: Record<string, unknown>): string | null | undefined;
+  remove(widgetId: string): void;
+}
+type TurnstileWindow = Window & {
+  turnstile?: TurnstileApi;
+  requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+};
+let turnstileLoading: Promise<TurnstileApi | null> | null = null;
+
+function loadTurnstile(): Promise<TurnstileApi | null> {
+  const w = window as TurnstileWindow;
+  if (w.turnstile) return Promise.resolve(w.turnstile);
+  turnstileLoading ??= new Promise((resolve) => {
+    const script = document.createElement('script');
+    script.src = TURNSTILE_SRC;
+    script.async = true;
+    script.onload = () => resolve(w.turnstile ?? null);
+    script.onerror = () => { turnstileLoading = null; resolve(null); };
+    document.head.appendChild(script);
+  });
+  return turnstileLoading;
+}
+
 class AnalyticsService {
   private sessionId: string;
   private userId: string | null = null;
@@ -301,7 +339,7 @@ class AnalyticsService {
 
     try {
       if (this.isOnline) {
-        await apiService.sendAnalyticsEvents(eventsToSend, {
+        const res = await apiService.sendAnalyticsEvents(eventsToSend, {
           id: this.sessionId,
           userId: this.userId || undefined,
           startTime: this.sessionStartTime,
@@ -309,6 +347,7 @@ class AnalyticsService {
           consentedAnalytics: this.hasConsent('analytics'),
           consentedMarketing: this.hasConsent('marketing'),
         });
+        if (res?.challenge_site_key) this.runChallenge(res.challenge_site_key);
       } else {
         this.saveToLocalStorage(eventsToSend);
       }
@@ -318,6 +357,57 @@ class AnalyticsService {
     }
   }
   
+  /** Runs the invisible Turnstile widget once for this session (see TURNSTILE_SRC). */
+  private runChallenge(siteKey: string): void {
+    const sessionId = this.sessionId;
+    if (!SAFE_CDATA.test(sessionId) || this.isInternal() || this.preferences?.analytics === false) return;
+    try {
+      if (sessionStorage.getItem(CHALLENGE_STORAGE_KEY) === sessionId) return;
+      sessionStorage.setItem(CHALLENGE_STORAGE_KEY, sessionId);
+    } catch {
+      return;
+    }
+
+    const start = async () => {
+      const api = await loadTurnstile();
+      if (!api) return;
+      const box = document.createElement('div');
+      box.setAttribute('aria-hidden', 'true');
+      box.style.cssText = 'position:fixed;left:0;bottom:0;width:0;height:0;overflow:hidden';
+      document.body.appendChild(box);
+      let widgetId: string | null | undefined;
+      let sent = false;
+      const finish = (body: { token: string } | { error: string }) => {
+        if (sent) return;
+        sent = true;
+        apiService.sendAnalyticsChallenge(sessionId, body).catch(() => { /* best effort */ });
+        window.setTimeout(() => {
+          try { if (widgetId) api.remove(widgetId); } catch { /* already removed */ }
+          box.remove();
+        }, 0);
+      };
+      try {
+        widgetId = api.render(box, {
+          sitekey: siteKey,
+          action: 'session',
+          cData: sessionId,
+          retry: 'never',
+          'refresh-expired': 'never',
+          callback: (token: string) => finish({ token }),
+          'error-callback': (code: string | number) => { finish({ error: String(code) }); return true; },
+        });
+      } catch {
+        box.remove();
+      }
+    };
+    // After the page is shown: delays neither rendering nor the first interaction.
+    window.setTimeout(() => {
+      const w = window as TurnstileWindow;
+      if (w.requestIdleCallback) w.requestIdleCallback(() => void start(), { timeout: 3000 });
+      else void start();
+    }, 1500);
+  }
+
   private saveToLocalStorage(events: AnalyticsEvent[]): void {
     try {
       const existing = localStorage.getItem('analytics_fallback');

@@ -1,12 +1,12 @@
 {
   "privacy": {
     "title": "Datenschutzrichtlinie",
-    "lastUpdate": "Zuletzt aktualisiert: 5. November 2025",
+    "lastUpdate": "Zuletzt aktualisiert: 15. Dezember 2026",
     "sections": {
       "intro": { "title": "Einleitung", "content": "SonnaLab (SONNALAB, RCS Cergy 920978210) verpflichtet sich, Ihre Privatsphäre zu schützen. Diese Richtlinie erklärt, wie wir Ihre personenbezogenen Daten erheben, verwenden und schützen." },
       "dataCollection": { "title": "1. Erhobene Daten", "content": "Wir erheben folgende Informationen:", "items": ["Kontaktinformationen (Name, E-Mail, Telefon)","Projektinformationen (Beschreibung, Budget, Zeitrahmen)","Browsing-Daten (Cookies, Analysen)","Technische Daten (IP-Adresse, Browsertyp)"] },
       "dataUsage": { "title": "2. Verwendung der Daten", "content": "Ihre Daten werden verwendet, um:", "items": ["Ihre Beratungsanfragen zu bearbeiten","Unsere Dienste zu verbessern","Ihnen Marketingmitteilungen zu senden (mit Einwilligung)","Unsere gesetzlichen Verpflichtungen zu erfüllen"] },
-      "dataProtection": { "title": "3. Datenschutz", "content": "Wir implementieren technische und organisatorische Sicherheitsmaßnahmen, um Ihre Daten vor unbefugtem Zugriff, Änderung, Offenlegung oder Vernichtung zu schützen." },
+      "dataProtection": { "title": "3. Datenschutz", "content": "Wir implementieren technische und organisatorische Sicherheitsmaßnahmen, um Ihre Daten vor unbefugtem Zugriff, Änderung, Offenlegung oder Vernichtung zu schützen.", "turnstile": "Um Besucher von Bots zu unterscheiden, wird einmal pro Besuch eine unsichtbare Prüfung durch Cloudflare Turnstile (Cloudflare, Inc.) ausgeführt: Ihr Browser tauscht mit Cloudflare technische Informationen aus (IP-Adresse, Browsermerkmale), ohne Werbe-Cookies, die nur für diese Prüfung verwendet werden. Sie wird nicht ausgeführt, wenn Sie Analyse-Cookies ablehnen.", "turnstileLink": "Turnstile Privacy Addendum von Cloudflare (wie die Daten dieser Prüfung verarbeitet werden)" },
       "rights": { "title": "4. Ihre Rechte (DSGVO)", "content": "Gemäß der DSGVO haben Sie folgende Rechte:", "items": ["Recht auf Zugang zu Ihren Daten","Recht auf Berichtigung","Recht auf Löschung ('Recht auf Vergessenwerden')","Recht auf Einschränkung der Verarbeitung","Recht auf Datenübertragbarkeit","Widerspruchsrecht"] },
       "contact": { "title": "5. Kontakt", "content": "Für Fragen zu dieser Richtlinie oder zur Ausübung Ihrer Rechte kontaktieren Sie uns unter:", "email": "privacy@sonnalab.com", "dpo": "Datenschutzbeauftragter: legal@sonnalab.com" }
     }

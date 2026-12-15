@@ -1,12 +1,12 @@
 {
   "privacy": {
     "title": "Política de Privacidad",
-    "lastUpdate": "Última actualización: 5 de noviembre de 2025",
+    "lastUpdate": "Última actualización: 15 de diciembre de 2026",
     "sections": {
       "intro": { "title": "Introducción", "content": "SonnaLab (SONNALAB, RCS Cergy 920978210) se compromete a proteger su privacidad. Esta política explica cómo recopilamos, utilizamos y protegemos sus datos personales." },
       "dataCollection": { "title": "1. Datos Recopilados", "content": "Recopilamos la siguiente información:", "items": ["Información de contacto (nombre, email, teléfono)","Información del proyecto (descripción, presupuesto, plazo)","Datos de navegación (cookies, analíticas)","Datos técnicos (dirección IP, tipo de navegador)"] },
       "dataUsage": { "title": "2. Uso de los Datos", "content": "Sus datos se utilizan para:", "items": ["Tramitar sus solicitudes de consultoría","Mejorar nuestros servicios","Enviarle comunicaciones de marketing (con consentimiento)","Cumplir con nuestras obligaciones legales"] },
-      "dataProtection": { "title": "3. Protección de Datos", "content": "Implementamos medidas de seguridad técnicas y organizativas para proteger sus datos contra acceso no autorizado, modificación, divulgación o destrucción." },
+      "dataProtection": { "title": "3. Protección de Datos", "content": "Implementamos medidas de seguridad técnicas y organizativas para proteger sus datos contra acceso no autorizado, modificación, divulgación o destrucción.", "turnstile": "Para distinguir a los visitantes de los robots, se realiza una verificación invisible de Cloudflare Turnstile (Cloudflare, Inc.) una vez por visita: su navegador intercambia con Cloudflare información técnica (dirección IP, características del navegador), sin cookies publicitarias, que solo se utiliza para esta verificación. No se realiza si rechaza las cookies analíticas.", "turnstileLink": "Turnstile Privacy Addendum de Cloudflare (cómo se tratan los datos de esta verificación)" },
       "rights": { "title": "4. Sus Derechos (RGPD)", "content": "De acuerdo con el RGPD, tiene los siguientes derechos:", "items": ["Derecho de acceso a sus datos","Derecho de rectificación","Derecho de supresión ('derecho al olvido')","Derecho a la limitación del tratamiento","Derecho a la portabilidad de datos","Derecho de oposición"] },
       "contact": { "title": "5. Contáctenos", "content": "Para cualquier pregunta sobre esta política o para ejercer sus derechos, contáctenos en:", "email": "privacy@sonnalab.com", "dpo": "DPO: legal@sonnalab.com" }
     }

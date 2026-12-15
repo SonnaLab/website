@@ -11,6 +11,7 @@ import { PaginationBar,
   DataTable, DataTableAction, DataTableBody, DataTableEmpty, DataTableHead, DataTableRow, DataTableSearch, DataTableSelectionBar,
   DataTableSelectTd, DataTableSelectTh, DataTableTd, DataTableTh, DataTableToolbar, exportRowsCsv, filterRows, useRowSelection,
 } from '@/components/common/DataTable';
+import { StatusBadge } from '@/components/common/StatusBadge';
 import { EyeIcon } from '@icons';
 
 const SITE = 'sonnalab.com';
@@ -638,11 +639,27 @@ export function BotsTab() {
 
 // ─── Sessions ──────────────────────────────────────────────────────────────────
 
+// Cloudflare Turnstile verdict of the visit (API: analytics_sessions.challenge_verdict).
+type ChallengeFilter = '' | 'passed' | 'failed' | 'none';
+const CHALLENGE_FILTERS: Exclude<ChallengeFilter, ''>[] = ['passed', 'failed', 'none'];
+const CHALLENGE_VARIANT = { passed: 'success', failed: 'danger', none: 'muted' } as const;
+
+function challengeKey(s: any): 'passed' | 'failed' | 'none' {
+  return s?.challenge === 'passed' || s?.challenge === 'failed' ? s.challenge : 'none';
+}
+
+function ChallengeBadge({ session }: { session: any }) {
+  const { t } = useTranslation('admin');
+  const key = challengeKey(session);
+  return <StatusBadge label={t(`tracking.challenge.${key}`)} variant={CHALLENGE_VARIANT[key]} />;
+}
+
 export function SessionsTab() {
   const { t } = useTranslation('admin');
   const { t: tc } = useTranslation('common');
   const [data, setData] = useState<any[]>([]);
   const [page, setPage] = useState(1);
+  const [challenge, setChallenge] = useState<ChallengeFilter>('');
   const [loading, setLoading] = useState(true);
   const [err, setErr] = useState(false);
   const [selected, setSelected] = useState<any>(null);
@@ -650,11 +667,25 @@ export function SessionsTab() {
   useEffect(() => {
     setLoading(true);
     setErr(false);
-    apiService.analyticsSessions(SITE, { page, per_page: PER_PAGE })
+    apiService.analyticsSessions(SITE, { page, per_page: PER_PAGE, ...(challenge ? { challenge } : {}) })
       .then(d => setData(Array.isArray(d) ? d : []))
       .catch(() => setErr(true))
       .finally(() => setLoading(false));
-  }, [page]);
+  }, [page, challenge]);
+
+  const challengeSelect = (
+    <DataTableToolbar>
+      <select
+        className="adm-select adm-select--sm"
+        aria-label={t('tracking.challenge.label')}
+        value={challenge}
+        onChange={(e) => { setChallenge(e.target.value as ChallengeFilter); setPage(1); }}
+      >
+        <option value="">{t('tracking.challenge.all')}</option>
+        {CHALLENGE_FILTERS.map((k) => <option key={k} value={k}>{t(`tracking.challenge.${k}`)}</option>)}
+      </select>
+    </DataTableToolbar>
+  );
 
   useEffect(() => {
     if (!loading && data.length === 0 && page > 1) setPage(p => p - 1);
@@ -669,6 +700,7 @@ export function SessionsTab() {
 
   return (
     <div className="trk-tab">
+      {challengeSelect}
       {data.length === 0 ? (
         <EmptyState message={t('tracking.noData')} />
       ) : (
@@ -680,6 +712,7 @@ export function SessionsTab() {
           filename="tracking-sessions"
           columns={[
             ['ID', (s) => s.id],
+            [t('tracking.challenge.label'), (s) => t(`tracking.challenge.${challengeKey(s)}`)],
             [t('tracking.device'), (s) => s.device_type ?? ''],
             ['Navigateur', (s) => s.browser ?? ''],
             [t('tracking.country'), (s) => countryName(s.country)],
@@ -702,6 +735,7 @@ export function SessionsTab() {
                 <DataTableTh>Pages</DataTableTh>
                 <DataTableTh>{t('tracking.duration')}</DataTableTh>
                 <DataTableTh>Rebond</DataTableTh>
+                <DataTableTh>{t('tracking.challenge.label')}</DataTableTh>
                 <DataTableTh>Début</DataTableTh>
                 <DataTableTh>{tc('table.actions')}</DataTableTh>
               </DataTableRow>
@@ -717,6 +751,7 @@ export function SessionsTab() {
                   <DataTableTd>{s.page_count ?? 0}</DataTableTd>
                   <DataTableTd>{dur(s.duration_seconds)}</DataTableTd>
                   <DataTableTd>{s.is_bounce ? 'Oui' : 'Non'}</DataTableTd>
+                  <DataTableTd><ChallengeBadge session={s} /></DataTableTd>
                   <DataTableTd>{fmt(s.started_at)}</DataTableTd>
                   <DataTableTd>
                     <div className="adm-table__actions">
@@ -751,6 +786,10 @@ export function SessionsTab() {
             <dt>Landing page</dt><dd className="break-all">{selected.landing_page ?? '—'}</dd>
             <dt>Source UTM</dt><dd>{selected.utm_source ?? '—'}</dd>
             <dt>Début</dt><dd>{fmt(selected.started_at)}</dd>
+            <dt>{t('tracking.challenge.label')}</dt><dd><ChallengeBadge session={selected} /></dd>
+            {selected.challenge_checked_at && (
+              <><dt>{t('tracking.challenge.checkedAt')}</dt><dd>{fmt(selected.challenge_checked_at)}</dd></>
+            )}
           </dl>
         )}
       </Modal>

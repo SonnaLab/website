@@ -299,7 +299,15 @@
     "noData": "No data available.",
     "loadError": "Loading error.",
     "viewDetails": "Details",
-    "heading": "Cookie management"
+    "heading": "Cookie management",
+    "challenge": {
+      "label": "Check",
+      "all": "All checks",
+      "passed": "Human",
+      "failed": "Bot",
+      "none": "Unchecked",
+      "checkedAt": "Checked on"
+    }
   },
   "ouou": {
     "title": "OUOU — AI Assistant",

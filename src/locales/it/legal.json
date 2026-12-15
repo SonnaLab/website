@@ -1,12 +1,12 @@
 {
   "privacy": {
     "title": "Informativa sulla Privacy",
-    "lastUpdate": "Ultimo aggiornamento: 5 novembre 2025",
+    "lastUpdate": "Ultimo aggiornamento: 15 dicembre 2026",
     "sections": {
       "intro": { "title": "Introduzione", "content": "SonnaLab (SONNALAB, RCS Cergy 920978210) si impegna a proteggere la tua privacy. Questa informativa spiega come raccogliamo, utilizziamo e proteggiamo i tuoi dati personali." },
       "dataCollection": { "title": "1. Dati Raccolti", "content": "Raccogliamo le seguenti informazioni:", "items": ["Informazioni di contatto (nome, email, telefono)","Informazioni sul progetto (descrizione, budget, tempistica)","Dati di navigazione (cookie, analitiche)","Dati tecnici (indirizzo IP, tipo di browser)"] },
       "dataUsage": { "title": "2. Utilizzo dei Dati", "content": "I tuoi dati vengono utilizzati per:", "items": ["Elaborare le tue richieste di consulenza","Migliorare i nostri servizi","Inviarti comunicazioni di marketing (con consenso)","Adempiere ai nostri obblighi legali"] },
-      "dataProtection": { "title": "3. Protezione dei Dati", "content": "Implementiamo misure di sicurezza tecniche e organizzative per proteggere i tuoi dati contro accesso non autorizzato, modifica, divulgazione o distruzione." },
+      "dataProtection": { "title": "3. Protezione dei Dati", "content": "Implementiamo misure di sicurezza tecniche e organizzative per proteggere i tuoi dati contro accesso non autorizzato, modifica, divulgazione o distruzione.", "turnstile": "Per distinguere i visitatori dai robot, una verifica invisibile Cloudflare Turnstile (Cloudflare, Inc.) viene eseguita una volta per visita: il tuo browser scambia con Cloudflare informazioni tecniche (indirizzo IP, caratteristiche del browser), senza cookie pubblicitari, utilizzate solo per questa verifica. Non viene eseguita se rifiuti i cookie analitici.", "turnstileLink": "Turnstile Privacy Addendum di Cloudflare (come vengono trattati i dati di questa verifica)" },
       "rights": { "title": "4. I Tuoi Diritti (GDPR)", "content": "Ai sensi del GDPR, hai i seguenti diritti:", "items": ["Diritto di accesso ai tuoi dati","Diritto di rettifica","Diritto alla cancellazione ('diritto all'oblio')","Diritto alla limitazione del trattamento","Diritto alla portabilità dei dati","Diritto di opposizione"] },
       "contact": { "title": "5. Contattaci", "content": "Per qualsiasi domanda relativa a questa informativa o per esercitare i tuoi diritti, contattaci a:", "email": "privacy@sonnalab.com", "dpo": "DPO: legal@sonnalab.com" }
     }

@@ -299,7 +299,15 @@
     "noData": "Sin datos.",
     "loadError": "Error de carga.",
     "viewDetails": "Detalles",
-    "heading": "Gestión de las cookies"
+    "heading": "Gestión de las cookies",
+    "challenge": {
+      "label": "Verificación",
+      "all": "Todas las verificaciones",
+      "passed": "Humano",
+      "failed": "Bot",
+      "none": "Sin verificar",
+      "checkedAt": "Verificada el"
+    }
   },
   "ouou": {
     "title": "OUOU — Asistente IA",

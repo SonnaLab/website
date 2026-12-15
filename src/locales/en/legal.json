@@ -1,7 +1,7 @@
 {
   "privacy": {
     "title": "Privacy Policy",
-    "lastUpdate": "Last updated: November 5, 2025",
+    "lastUpdate": "Last updated: December 15, 2026",
     "sections": {
       "intro": {
         "title": "Introduction",
@@ -29,7 +29,9 @@
       },
       "dataProtection": {
         "title": "3. Data Protection",
-        "content": "We implement technical and organizational security measures to protect your data against unauthorized access, modification, disclosure, or destruction."
+        "content": "We implement technical and organizational security measures to protect your data against unauthorized access, modification, disclosure, or destruction.",
+        "turnstile": "To tell visitors from bots, an invisible Cloudflare Turnstile check (Cloudflare, Inc.) runs once per visit: your browser exchanges technical information with Cloudflare (IP address, browser characteristics), without advertising cookies, used only for this check. It does not run if you reject analytics cookies.",
+        "turnstileLink": "Cloudflare's Turnstile Privacy Addendum (how the data of this check is processed)"
       },
       "rights": {
         "title": "4. Your Rights (GDPR)",
