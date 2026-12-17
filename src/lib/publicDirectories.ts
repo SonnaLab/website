@@ -92,7 +92,7 @@ export async function searchAddresses(query: string, signal: AbortSignal, limit 
 }
 
 const digits = (s: string) => s.replace(/\s+/g, '');
-/** « Avenue des Grouettes » ≡ « AVENUE DES GROUETTES » (casse, accents, ponctuation). */
+/** « Rue de Saussure » ≡ « RUE DE SAUSSURE » (casse, accents, ponctuation). */
 const sameText = (a: string, b: string) => {
   const key = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/gi, ' ').trim().toLowerCase();
   return key(a) === key(b);
@@ -144,7 +144,7 @@ export async function searchCompanies(query: string, signal: AbortSignal, limit 
 /**
  * L'annuaire publie les adresses en capitales : on les fait correspondre à
  * la Base Adresse Nationale pour récupérer la graphie usuelle
- * (« Avenue des Grouettes », « Cergy »). Sans correspondance sûre (même
+ * (« Rue de Saussure », « Paris »). Sans correspondance sûre (même
  * voie, même code postal), l'adresse publiée est conservée telle quelle.
  */
 export async function normalizeCompanyAddress(

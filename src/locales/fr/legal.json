@@ -1,11 +1,11 @@
 {
   "privacy": {
     "title": "Politique de Confidentialité",
-    "lastUpdate": "Dernière mise à jour : 15 décembre 2026",
+    "lastUpdate": "Dernière mise à jour : 17 décembre 2026",
     "sections": {
       "intro": {
         "title": "Introduction",
-        "content": "SonnaLab (SONNALAB, RCS Cergy 920978210) s'engage à protéger votre vie privée. Cette politique explique comment nous collectons, utilisons et protégeons vos données personnelles."
+        "content": "SonnaLab (SONNALAB, 134 269 067 R.C.S. Paris) s'engage à protéger votre vie privée. Cette politique explique comment nous collectons, utilisons et protégeons vos données personnelles."
       },
       "dataCollection": {
         "title": "1. Données Collectées",
@@ -55,7 +55,7 @@
   },
   "terms": {
     "title": "Conditions Générales d'Utilisation",
-    "lastUpdate": "Dernière mise à jour : 5 novembre 2025",
+    "lastUpdate": "Dernière mise à jour : 17 décembre 2026",
     "sections": {
       "acceptance": {
         "title": "1. Acceptation des Conditions",
@@ -71,7 +71,7 @@
       },
       "intellectualProperty": {
         "title": "4. Propriété Intellectuelle",
-        "content": "Tous les droits de propriété intellectuelle sur la plateforme SonnaLab, incluant le code source, le design, les logos et la documentation, appartiennent à SONNALAB (RCS Cergy 920978210).",
+        "content": "Tous les droits de propriété intellectuelle sur la plateforme SonnaLab, incluant le code source, le design, les logos et la documentation, appartiennent à SONNALAB (134 269 067 R.C.S. Paris).",
         "link": "Voir notre Politique de Propriété Intellectuelle complète"
       },
       "liability": {
@@ -84,7 +84,7 @@
       },
       "law": {
         "title": "7. Droit Applicable",
-        "content": "Ces conditions sont régies par le droit français. Tout litige sera soumis à la juridiction exclusive des tribunaux de Cergy, France."
+        "content": "Ces conditions sont régies par le droit français. Tout litige sera soumis à la juridiction exclusive des tribunaux de Paris, France."
       }
     }
   },
@@ -126,24 +126,24 @@
   },
   "notice": {
     "title": "Mentions Légales",
-    "lastUpdate": "Dernière mise à jour : 5 novembre 2025",
+    "lastUpdate": "Dernière mise à jour : 17 décembre 2026",
     "sections": {
       "editor": {
         "title": "Éditeur du Site",
         "company": "SONNALAB",
-        "legalForm": "Société par actions simplifiée (SAS)",
-        "rcs": "RCS Cergy 920978210",
-        "siret": "92097821000010",
+        "legalForm": "Société par actions simplifiée à associé unique (SASU)",
+        "capital": "Capital social : 250,00 €",
+        "rcs": "134 269 067 R.C.S. Paris",
         "address": "Adresse du siège social",
-        "addressLine1": "Avenue des Grouettes",
-        "addressLine2": "95000 Cergy, France",
+        "addressLine1": "c/o Regus Paris Carré Monceau",
+        "addressLine2": "141 rue de Saussure, 75017 Paris, France",
         "phone": "Téléphone : +33 1 XX XX XX XX",
         "email": "Email : contact@sonnalab.com"
       },
       "director": {
-        "title": "Directeur de Publication",
-        "name": "M. SONNA",
-        "role": "CEO de SONNALAB"
+        "title": "Directrice de la publication",
+        "name": "Mme Eva Lesly STEIN",
+        "role": "Présidente de SONNALAB"
       },
       "hosting": {
         "title": "Hébergement",
@@ -208,11 +208,11 @@
   },
   "intellectualProperty": {
     "title": "Politique de Propriété Intellectuelle",
-    "lastUpdate": "Dernière mise à jour : 5 novembre 2025",
+    "lastUpdate": "Dernière mise à jour : 17 décembre 2026",
     "sections": {
       "ownership": {
         "title": "1. Propriété de SonnaLab",
-        "content": "La plateforme SonnaLab, y compris son site web, ses logiciels (code source et objet), SDK, API, design visuel, interface utilisateur, fonctionnalités, documentation, nom de marque, logos et tous les matériaux associés (\"Matériaux SonnaLab\") sont la propriété intellectuelle exclusive de SONNALAB, immatriculée au RCS de Cergy sous le numéro 920978210 en France et de ses concédants.",
+        "content": "La plateforme SonnaLab, y compris son site web, ses logiciels (code source et objet), SDK, API, design visuel, interface utilisateur, fonctionnalités, documentation, nom de marque, logos et tous les matériaux associés (\"Matériaux SonnaLab\") sont la propriété intellectuelle exclusive de SONNALAB, immatriculée au RCS de Paris sous le numéro 134 269 067 en France et de ses concédants.",
         "protection": "Tous les droits, titres et intérêts relatifs aux Matériaux SonnaLab sont protégés par le droit d'auteur, le droit des marques et d'autres lois sur la propriété intellectuelle. Aucun droit de propriété ne vous est transféré par votre utilisation du Service."
       },
       "license": {
@@ -231,7 +231,7 @@
       },
       "trademarks": {
         "title": "5. Marques Déposées",
-        "content": "Le nom SonnaLab, le logo et tous les noms de produits ou services ou slogans associés sont des marques déposées de SONNALAB, immatriculée au RCS de Cergy sous le numéro 920978210 en France. Vous ne pouvez pas utiliser ces marques sans notre autorisation écrite préalable."
+        "content": "Le nom SonnaLab, le logo et tous les noms de produits ou services ou slogans associés sont des marques déposées de SONNALAB, immatriculée au RCS de Paris sous le numéro 134 269 067 en France. Vous ne pouvez pas utiliser ces marques sans notre autorisation écrite préalable."
       },
       "infringement": {
         "title": "6. Signalement de Contrefaçon",

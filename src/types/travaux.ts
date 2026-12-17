@@ -52,7 +52,7 @@ export interface TravauxClient {
   iban: string | null;
   bic: string | null;
   tagline: string | null;
-  /** « SONNALAB · Capital 1 000 € · RCS … · SIRET … » calculée par l'API. */
+  /** « SONNALAB SASU · Capital 250,00 € · RCS … · SIRET … » calculée par l'API. */
   legal_line: string;
   is_issuer: boolean;
   initials: string;

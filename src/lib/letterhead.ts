@@ -45,7 +45,7 @@ export function footerAddress(c: LetterheadCompany | null | undefined): string {
   return addressLines(c).join(', ');
 }
 
-/** « SONNALAB SAS · Capital 1 000 € · RCS … · SIRET … » (la TVA a sa propre ligne). */
+/** « SONNALAB SASU · Capital 250,00 € · RCS … · SIRET … » (la TVA a sa propre ligne). */
 export function legalLine(c: LetterheadCompany | null | undefined): string {
   if (!c) return '';
   return join([

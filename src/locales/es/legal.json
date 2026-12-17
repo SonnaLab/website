@@ -1,9 +1,9 @@
 {
   "privacy": {
     "title": "Política de Privacidad",
-    "lastUpdate": "Última actualización: 15 de diciembre de 2026",
+    "lastUpdate": "Última actualización: 17 de diciembre de 2026",
     "sections": {
-      "intro": { "title": "Introducción", "content": "SonnaLab (SONNALAB, RCS Cergy 920978210) se compromete a proteger su privacidad. Esta política explica cómo recopilamos, utilizamos y protegemos sus datos personales." },
+      "intro": { "title": "Introducción", "content": "SonnaLab (SONNALAB, 134 269 067 R.C.S. Paris) se compromete a proteger su privacidad. Esta política explica cómo recopilamos, utilizamos y protegemos sus datos personales." },
       "dataCollection": { "title": "1. Datos Recopilados", "content": "Recopilamos la siguiente información:", "items": ["Información de contacto (nombre, email, teléfono)","Información del proyecto (descripción, presupuesto, plazo)","Datos de navegación (cookies, analíticas)","Datos técnicos (dirección IP, tipo de navegador)"] },
       "dataUsage": { "title": "2. Uso de los Datos", "content": "Sus datos se utilizan para:", "items": ["Tramitar sus solicitudes de consultoría","Mejorar nuestros servicios","Enviarle comunicaciones de marketing (con consentimiento)","Cumplir con nuestras obligaciones legales"] },
       "dataProtection": { "title": "3. Protección de Datos", "content": "Implementamos medidas de seguridad técnicas y organizativas para proteger sus datos contra acceso no autorizado, modificación, divulgación o destrucción.", "turnstile": "Para distinguir a los visitantes de los robots, se realiza una verificación invisible de Cloudflare Turnstile (Cloudflare, Inc.) una vez por visita: su navegador intercambia con Cloudflare información técnica (dirección IP, características del navegador), sin cookies publicitarias, que solo se utiliza para esta verificación. No se realiza si rechaza las cookies analíticas.", "turnstileLink": "Turnstile Privacy Addendum de Cloudflare (cómo se tratan los datos de esta verificación)" },
@@ -13,15 +13,15 @@
   },
   "terms": {
     "title": "Términos de Servicio",
-    "lastUpdate": "Última actualización: 5 de noviembre de 2025",
+    "lastUpdate": "Última actualización: 17 de diciembre de 2026",
     "sections": {
       "acceptance": { "title": "1. Aceptación de los Términos", "content": "Al acceder y utilizar los servicios de SonnaLab, acepta quedar vinculado por estos términos de servicio." },
       "services": { "title": "2. Descripción de los Servicios", "content": "SonnaLab ofrece servicios de desarrollo de aplicaciones web y móviles, inteligencia artificial y consultoría técnica." },
       "license": { "title": "3. Licencia de Uso", "content": "Le otorgamos una licencia limitada, no exclusiva e intransferible para acceder y utilizar nuestra plataforma de acuerdo con estos términos." },
-      "intellectualProperty": { "title": "4. Propiedad Intelectual", "content": "Todos los derechos de propiedad intelectual de la plataforma SonnaLab, incluidos el código fuente, diseño, logos y documentación, pertenecen a SONNALAB (RCS Cergy 920978210).", "link": "Ver nuestra Política de Propiedad Intelectual completa" },
+      "intellectualProperty": { "title": "4. Propiedad Intelectual", "content": "Todos los derechos de propiedad intelectual de la plataforma SonnaLab, incluidos el código fuente, diseño, logos y documentación, pertenecen a SONNALAB (134 269 067 R.C.S. Paris).", "link": "Ver nuestra Política de Propiedad Intelectual completa" },
       "liability": { "title": "5. Limitación de Responsabilidad", "content": "SonnaLab no será responsable de daños indirectos, incidentales o consecuentes derivados del uso de nuestros servicios." },
       "termination": { "title": "6. Rescisión", "content": "Nos reservamos el derecho a suspender o cancelar su acceso a nuestros servicios en caso de incumplimiento de estos términos." },
-      "law": { "title": "7. Ley Aplicable", "content": "Estos términos se rigen por la ley francesa. Cualquier disputa se someterá a la jurisdicción exclusiva de los tribunales de Cergy, Francia." }
+      "law": { "title": "7. Ley Aplicable", "content": "Estos términos se rigen por la ley francesa. Cualquier disputa se someterá a la jurisdicción exclusiva de los tribunales de París, Francia." }
     }
   },
   "quality": {
@@ -36,10 +36,10 @@
   },
   "notice": {
     "title": "Aviso Legal",
-    "lastUpdate": "Última actualización: 5 de noviembre de 2025",
+    "lastUpdate": "Última actualización: 17 de diciembre de 2026",
     "sections": {
-      "editor": { "title": "Editor del Sitio", "company": "SONNALAB", "legalForm": "Sociedad por acciones simplificada (SAS, derecho francés)", "capital": "Capital social: €1.000", "rcs": "RCS Cergy 920978210", "siret": "92097821000010", "address": "Domicilio social", "addressLine1": "Avenue des Grouettes", "addressLine2": "95000 Cergy, Francia", "phone": "Tel.: +33 1 XX XX XX XX", "email": "Email: contact@sonnalab.com" },
-      "director": { "title": "Director de Publicación", "name": "Sr. SONNA", "role": "CEO de SONNALAB" },
+      "editor": { "title": "Editor del Sitio", "company": "SONNALAB", "legalForm": "Sociedad por acciones simplificada unipersonal (SASU, derecho francés)", "capital": "Capital social: 250,00 €", "rcs": "134 269 067 R.C.S. Paris", "address": "Domicilio social", "addressLine1": "c/o Regus Paris Carré Monceau", "addressLine2": "141 rue de Saussure, 75017 Paris, Francia", "phone": "Tel.: +33 1 XX XX XX XX", "email": "Email: contact@sonnalab.com" },
+      "director": { "title": "Directora de la publicación", "name": "Sra. Eva Lesly STEIN", "role": "Presidenta de SONNALAB" },
       "hosting": { "title": "Alojamiento", "provider": "El sitio está alojado por:", "name": "Hosting Provider Inc.", "address": "passage de l'Industrie, 75000 Paris, Francia" },
       "credits": { "title": "Créditos", "design": "Diseño y desarrollo: SonnaLab", "icons": "Iconos: Lucide React", "images": "Imágenes: Unsplash, creaciones internas" }
     }
@@ -57,9 +57,9 @@
   },
   "intellectualProperty": {
     "title": "Política de Propiedad Intelectual",
-    "lastUpdate": "Última actualización: 5 de noviembre de 2025",
+    "lastUpdate": "Última actualización: 17 de diciembre de 2026",
     "sections": {
-      "ownership": { "title": "1. Propiedad de SonnaLab", "content": "La plataforma SonnaLab, incluyendo su sitio web, software, SDK, API, diseño visual, interfaz de usuario, funcionalidades, documentación, nombre de marca, logos y todos los materiales asociados son propiedad intelectual exclusiva de SONNALAB, registrada en RCS Cergy bajo el número 920978210.", "protection": "Todos los derechos, títulos e intereses en los Materiales de SonnaLab están protegidos por derechos de autor, marcas registradas y otras leyes de propiedad intelectual." },
+      "ownership": { "title": "1. Propiedad de SonnaLab", "content": "La plataforma SonnaLab, incluyendo su sitio web, software, SDK, API, diseño visual, interfaz de usuario, funcionalidades, documentación, nombre de marca, logos y todos los materiales asociados son propiedad intelectual exclusiva de SONNALAB, registrada en el RCS de París con el número 134 269 067.", "protection": "Todos los derechos, títulos e intereses en los Materiales de SonnaLab están protegidos por derechos de autor, marcas registradas y otras leyes de propiedad intelectual." },
       "license": { "title": "2. Concesión de Licencia al Usuario", "content": "SonnaLab le otorga una licencia limitada, no exclusiva e intransferible para acceder y utilizar el Servicio únicamente para su propósito previsto.", "restrictions": "Esta licencia no le permite copiar, modificar, distribuir, vender o alquilar ninguna parte de los Materiales de SonnaLab." },
       "userData": { "title": "3. Contenido y Datos del Usuario", "ownership": "Usted conserva la plena propiedad de los datos, archivos, contenidos y cualquier otra información que transmita a través del Servicio SonnaLab.", "grant": "Al utilizar el Servicio, otorga a SonnaLab una licencia necesaria, mundial y libre de regalías para procesar sus datos únicamente con el fin de prestar el Servicio." },
       "openSource": { "title": "4. Componentes de Código Abierto", "content": "SonnaLab puede integrar ciertos componentes de software de código abierto. Su uso de estos componentes está sujeto a los términos de sus respectivas licencias de código abierto." },

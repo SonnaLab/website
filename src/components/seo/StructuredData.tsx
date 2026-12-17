@@ -9,7 +9,9 @@ export function OrganizationStructuredData() {
     "@context": "https://schema.org",
     "@type": "Organization",
     "name": "SonnaLab",
+    "legalName": "SONNALAB",
     "url": "https://sonnalab.com",
+    "email": "contact@sonnalab.com",
     "logo": "https://sonnalab.com/logo.png",
     "description": i18n.language === 'fr'
       ? "Le laboratoire d'idées qui transforme le digital"
@@ -28,8 +30,10 @@ export function OrganizationStructuredData() {
     ],
     "address": {
       "@type": "PostalAddress",
-      "addressCountry": "FR",
-      "addressLocality": "Paris"
+      "streetAddress": "c/o Regus Paris Carré Monceau, 141 rue de Saussure",
+      "postalCode": "75017",
+      "addressLocality": "Paris",
+      "addressCountry": "FR"
     }
   };
 

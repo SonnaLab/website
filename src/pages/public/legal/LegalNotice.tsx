@@ -27,7 +27,7 @@ export default function LegalNotice() {
               <p className="text-sm text-gray-600">{notice.editor.legalForm}</p>
               <p className="text-sm text-gray-600">{notice.editor.capital}</p>
               <p className="text-sm text-gray-600">{notice.editor.rcs}</p>
-              <p className="text-sm text-gray-600">{notice.editor.siret}</p>
+              {notice.editor.siret && <p className="text-sm text-gray-600">{notice.editor.siret}</p>}
             </div>
           </div>
           
