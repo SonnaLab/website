@@ -38,9 +38,9 @@
     "title": "Note Legali",
     "lastUpdate": "Ultimo aggiornamento: 17 dicembre 2026",
     "sections": {
-      "editor": { "title": "Editore del Sito", "company": "SONNALAB", "legalForm": "Società per azioni semplificata unipersonale (SASU, diritto francese)", "capital": "Capitale sociale: 250,00 €", "rcs": "134 269 067 R.C.S. Paris", "address": "Sede legale", "addressLine1": "c/o Regus Paris Carré Monceau", "addressLine2": "141 rue de Saussure, 75017 Paris, Francia", "phone": "Tel.: +33 1 XX XX XX XX", "email": "Email: contact@sonnalab.com" },
+      "editor": { "title": "Editore del Sito", "company": "SONNALAB", "legalForm": "Società per azioni semplificata unipersonale (SASU, diritto francese)", "capital": "Capitale sociale: 250,00 €", "rcs": "134 269 067 R.C.S. Paris", "address": "Sede legale", "addressLine1": "c/o Regus Paris Carré Monceau", "addressLine2": "141 rue de Saussure, 75017 Paris, Francia", "email": "Email: contact@sonnalab.com" },
       "director": { "title": "Direttrice della pubblicazione", "name": "Sig.ra Eva Lesly STEIN", "role": "Presidente di SONNALAB" },
-      "hosting": { "title": "Hosting", "provider": "Il sito è ospitato da:", "name": "Hosting Provider Inc.", "address": "passage de l'Industrie, 75000 Paris, Francia" },
+      "hosting": { "title": "Hosting", "provider": "Il sito è ospitato da:", "name": "Hostinger International Ltd.", "address": "61 Lordou Vironos Street, Lumiel Building, 6023 Larnaca, Cipro" },
       "credits": { "title": "Crediti", "design": "Design e sviluppo: SonnaLab", "icons": "Icone: Lucide React", "images": "Immagini: Unsplash, creazioni interne" }
     }
   },

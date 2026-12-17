@@ -137,7 +137,6 @@
         "address": "Adresse du siège social",
         "addressLine1": "c/o Regus Paris Carré Monceau",
         "addressLine2": "141 rue de Saussure, 75017 Paris, France",
-        "phone": "Téléphone : +33 1 XX XX XX XX",
         "email": "Email : contact@sonnalab.com"
       },
       "director": {
@@ -148,8 +147,8 @@
       "hosting": {
         "title": "Hébergement",
         "provider": "Le site est hébergé par :",
-        "name": "Hosting Provider Inc.",
-        "address": "passage de l'Industrie, 75000 Paris, France"
+        "name": "Hostinger International Ltd.",
+        "address": "61 Lordou Vironos Street, Lumiel Building, 6023 Larnaca, Chypre"
       },
       "credits": {
         "title": "Crédits",

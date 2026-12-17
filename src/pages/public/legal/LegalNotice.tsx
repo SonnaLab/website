@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { SEO } from '@/components/seo';
 import { LegalPageLayout } from '@/components/public/legal/LegalPageLayout';
 import { LegalSection } from '@/components/public/legal/LegalSection';
-import { Building2, User, Server, Palette, Mail, Phone, MapPin } from 'lucide-react';
+import { Building2, User, Server, Palette, Mail, MapPin } from 'lucide-react';
 
 export default function LegalNotice() {
   const { t } = useTranslation('legal');
@@ -38,11 +38,6 @@ export default function LegalNotice() {
               <p className="text-sm text-gray-600">{notice.editor.addressLine1}</p>
               <p className="text-sm text-gray-600">{notice.editor.addressLine2}</p>
             </div>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <Phone className="w-5 h-5 text-gray-600" />
-            <p className="text-sm text-gray-600">{notice.editor.phone}</p>
           </div>
 
           <div className="flex items-center gap-3">

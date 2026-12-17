@@ -19,7 +19,7 @@ export function OrganizationStructuredData() {
     "foundingDate": "2025",
     "contactPoint": {
       "@type": "ContactPoint",
-      "telephone": "+33-XXX-XXX-XXX",
+      "email": "contact@sonnalab.com",
       "contactType": "Customer Service",
       "availableLanguage": ["French", "English"]
     },
