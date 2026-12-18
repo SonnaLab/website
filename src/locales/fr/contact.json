@@ -72,19 +72,19 @@
       "value": "contact@sonnalab.com",
       "description": "Réponse garantie sous 24h"
     },
-    "phone": {
-      "title": "Appelez-nous",
-      "value": "+33 07 53 31 56 03",
-      "description": "Lun-Ven, 9h-18h"
+    "hours": {
+      "title": "Horaires",
+      "value": "Du lundi au vendredi",
+      "description": "9 h – 17 h (heure de Paris)"
     },
     "address": {
-      "title": "Nos Bureaux",
-      "value": "Station F, Paris",
-      "description": "Le plus grand campus de startups au monde"
+      "title": "Siège social",
+      "value": "141 rue de Saussure, 75017 Paris",
+      "description": "c/o Regus Paris Carré Monceau"
     },
     "availability": {
       "title": "Disponibilité",
-      "schedule": "Lun - Ven: 9h - 18h",
+      "schedule": "Lun - Ven : 9 h - 17 h",
       "response": "Réponse sous 24h",
       "emergency": "Urgence ? laisse-nous un message !"
     }

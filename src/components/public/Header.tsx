@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger, SheetTitle, SheetDescription } from '@/components/ui/sheet';
-import { Menu, Phone, Mail, MapPin, X, LockKeyhole, LayoutDashboard } from 'lucide-react';
+import { Menu, Clock, Mail, MapPin, X, LockKeyhole, LayoutDashboard } from 'lucide-react';
 import { LanguageSwitcher } from '@/components/utils/LanguageSwitcher';
 import { useNavigation } from '@/hooks/useNavigation';
 import sonnaLabLogo from '@/assets/logo/bSonnaLab.png';
@@ -218,15 +218,12 @@ export function Header() {
                     {t('mobile.contactLabel')}
                   </p>
                   <div className="space-y-2.5">
-                    <a 
-                      href={`tel:${t('mobile.phone')}`}
-                      className="flex items-center gap-3 px-2 py-2 text-sm text-gray-600 hover:text-black transition-colors"
-                    >
+                    <div className="flex items-center gap-3 px-2 py-2 text-sm text-gray-600">
                       <div className="w-8 h-8 rounded-lg bg-black/5 flex items-center justify-center shrink-0">
-                        <Phone className="w-4 h-4" />
+                        <Clock className="w-4 h-4" />
                       </div>
-                      <span className="font-medium">{t('mobile.phone')}</span>
-                    </a>
+                      <span className="font-medium">{t('mobile.hours')}</span>
+                    </div>
                     <a 
                       href={`mailto:${t('mobile.email')}`}
                       className="flex items-center gap-3 px-2 py-2 text-sm text-gray-600 hover:text-black transition-colors"

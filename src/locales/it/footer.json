@@ -9,7 +9,7 @@
   "company": {
     "description": "Laboratorio di innovazione digitale: SonnaLab guida la tua trasformazione tecnologica, dalla consulenza strategica allo sviluppo di app personalizzate.",
     "address": { "line1": "141 rue de Saussure", "line2": "75017 Paris, Francia" },
-    "contact": { "email": "contact@sonnalab.com", "phone": "+33 07 53 31 56 03" }
+    "contact": { "email": "contact@sonnalab.com", "hours": "Dal lunedì al venerdì, 9 – 17" }
   },
   "sections": {
     "about": {

@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { PhoneInput } from '@/components/ui/phone-input';
 import { Card, CardContent } from '@/components/ui/card';
-import { Mail, Phone, MapPin, Send, MessageCircle, Sparkles, AlertCircle, CheckCircle2, Loader2 } from 'lucide-react';
+import { Mail, Clock, MapPin, Send, MessageCircle, Sparkles, AlertCircle, CheckCircle2, Loader2 } from 'lucide-react';
 import { createContactSchema, ContactFormInputs } from '@/schemas/contactSchema';
 import { apiService } from '@/services/api';
 import { SEO } from '@/components/seo';
@@ -355,12 +355,12 @@ export default function Contact() {
                 <CardContent className="p-6">
                   <div className="flex items-start space-x-4">
                     <div className="w-12 h-12 rounded-full bg-black flex items-center justify-center shrink-0">
-                      <Phone className="w-6 h-6 text-white" />
+                      <Clock className="w-6 h-6 text-white" />
                     </div>
                     <div>
-                      <h3 className="font-semibold text-black mb-1">{t('info.phone.title')}</h3>
-                      <p className="text-gray-600 font-medium">{t('info.phone.value')}</p>
-                      <p className="text-sm text-gray-500 mt-1">{t('info.phone.description')}</p>
+                      <h3 className="font-semibold text-black mb-1">{t('info.hours.title')}</h3>
+                      <p className="text-gray-600 font-medium">{t('info.hours.value')}</p>
+                      <p className="text-sm text-gray-500 mt-1">{t('info.hours.description')}</p>
                     </div>
                   </div>
                 </CardContent>

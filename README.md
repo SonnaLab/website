@@ -262,7 +262,8 @@ VITE_GOOGLE_ANALYTICS_ID=G-XXXXXXXXXX
 
 - **Website** : [https://sonnalab.com](https://sonnalab.com)
 - **Email** : hello@sonnalab.fr
-- **Localisation** : Station F, Paris, France
+- **Siège** : c/o Regus Paris Carré Monceau, 141 rue de Saussure, 75017 Paris
+- **Horaires** : du lundi au vendredi, 9 h – 17 h
 - **GitHub** : [https://github.com/SonnaLab](https://github.com/SonnaLab)
 
 ---

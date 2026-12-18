@@ -8,7 +8,7 @@ import {
   Send, 
   MapPin, 
   Mail, 
-  Phone,
+  Clock,
   Linkedin, 
   Twitter, 
   Github, 
@@ -60,7 +60,7 @@ export function Footer() {
   const company = t('company', { returnObjects: true }) as {
     description: string;
     address: { line1: string; line2: string };
-    contact: { email: string; phone: string };
+    contact: { email: string; hours: string };
   };
 
   const sections = t('sections', { returnObjects: true }) as {
@@ -216,13 +216,10 @@ export function Footer() {
                 <span>{company.contact.email}</span>
               </a>
               
-              <a 
-                href={`tel:${company.contact.phone}`}
-                className="flex items-center gap-3 text-gray-300 hover:text-white transition-colors"
-              >
-                <Phone className="w-5 h-5 flex-shrink-0" />
-                <span>{company.contact.phone}</span>
-              </a>
+              <div className="flex items-center gap-3 text-gray-300">
+                <Clock className="w-5 h-5 flex-shrink-0" />
+                <span>{company.contact.hours}</span>
+              </div>
               <div className="flex items-start gap-3 text-gray-300">
                 <MapPin className="w-5 h-5 flex-shrink-0 mt-0.5" />
                 <div>

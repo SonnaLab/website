@@ -34,9 +34,9 @@
   },
   "info": {
     "email": { "title": "Direkte E-Mail", "value": "contact@sonnalab.com", "description": "Antwort garantiert innerhalb von 24h" },
-    "phone": { "title": "Rufen Sie uns an", "value": "+33 07 53 31 56 03", "description": "Mo-Fr, 9-18 Uhr" },
-    "address": { "title": "Unser Büro", "value": "Station F, Paris", "description": "Der weltgrößte Startup-Campus" },
-    "availability": { "title": "Verfügbarkeit", "schedule": "Mo - Fr: 9 - 18 Uhr", "response": "Antwort innerhalb von 24h", "emergency": "Dringend? Hinterlassen Sie uns eine Nachricht!" }
+    "hours": { "title": "Öffnungszeiten", "value": "Montag bis Freitag", "description": "9 – 17 Uhr (Pariser Zeit)" },
+    "address": { "title": "Firmensitz", "value": "141 rue de Saussure, 75017 Paris", "description": "c/o Regus Paris Carré Monceau" },
+    "availability": { "title": "Verfügbarkeit", "schedule": "Mo - Fr: 9 - 17 Uhr", "response": "Antwort innerhalb von 24h", "emergency": "Dringend? Hinterlassen Sie uns eine Nachricht!" }
   },
   "cta": {
     "title": "Bereit zu innovieren?",
